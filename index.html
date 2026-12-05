@@ -3014,6 +3014,79 @@
       font-size: 0.86rem;
       font-weight: 600;
     }
+
+    /* Fullscreen & Window Lockdown Mode */
+    body.exam-in-progress .brand {
+      pointer-events: none;
+    }
+    body.exam-in-progress #exam-question-list {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .exam-meta-pill.is-violation {
+      background: rgba(220, 38, 38, 0.34);
+      border-color: rgba(252, 165, 165, 0.65);
+      color: #ffe4e6;
+    }
+
+    .exam-lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(6, 18, 30, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .exam-lock-card {
+      width: min(520px, 100%);
+      background: #102033;
+      color: #edf5fb;
+      border: 1.5px solid rgba(248, 113, 113, 0.55);
+      border-top: 5px solid #ef4444;
+      border-radius: 22px;
+      padding: clamp(22px, 4vw, 34px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      display: grid;
+      gap: 16px;
+      text-align: center;
+      justify-items: center;
+    }
+    .exam-lock-emblem {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1.5px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .exam-lock-card h3 {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .exam-lock-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+    .exam-lock-counter {
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
   </style>
 </head>
 <body>
@@ -4028,7 +4101,7 @@
         <form class="exam-form-box" onsubmit="startTimedExam(event)" novalidate>
           <div>
             <h3 class="card-title" style="margin: 0;">Nhập thông tin học sinh để bắt đầu làm bài</h3>
-            <p class="kpi-caption" style="margin-top: 4px;">Khi bấm bắt đầu, các phần Lý thuyết và Ôn tập sẽ tạm ẩn để đảm bảo tính nghiêm túc trong suốt 45 phút làm bài.</p>
+            <p class="kpi-caption" style="margin-top: 4px;">Khi bấm bắt đầu, hệ thống tự động bật <strong>Toàn màn hình (Fullscreen)</strong>, tạm ẩn toàn bộ phần ôn tập, khóa sao chép/chuột phải và giám sát chuyển cửa sổ cho đến khi nộp bài.</p>
           </div>
           <div class="form-row">
             <div class="field-group">
@@ -4057,6 +4130,7 @@
               <span class="exam-meta-pill" id="exam-active-class">Lớp</span>
               <span class="exam-meta-pill" id="exam-active-code">MĐ-0000</span>
               <span class="exam-meta-pill" id="exam-answered-pill">Đã chọn: 0 / 40</span>
+              <span class="exam-meta-pill" id="exam-violation-pill" title="Số lần thoát toàn màn hình hoặc rời cửa sổ thi">Rời màn hình: 0 / 5</span>
             </div>
             <div class="exam-controls-right">
               <div class="exam-timer-box" id="exam-timer-box" aria-live="off" title="Thời gian còn lại">
@@ -4180,6 +4254,23 @@
   <button type="button" class="back-to-top" id="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Cuộn lên đầu trang" title="Lên đầu trang">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   </button>
+
+  <!-- FULLSCREEN / WINDOW LOCKDOWN OVERLAY -->
+  <div id="exam-lock-overlay" class="exam-lock-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="exam-lock-title">
+    <div class="exam-lock-card">
+      <div class="exam-lock-emblem" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+      </div>
+      <h3 id="exam-lock-title">Bài làm đang tạm khóa!</h3>
+      <p id="exam-lock-desc">
+        Bạn vừa thoát chế độ Toàn màn hình hoặc chuyển sang cửa sổ/tab khác. Hãy quay lại chế độ Toàn màn hình để tiếp tục làm bài.
+      </p>
+      <div class="exam-lock-counter" id="exam-lock-counter">Cảnh báo vi phạm: 0 / 5 lần</div>
+      <button type="button" class="btn btn-submit-exam" style="width: 100%; min-height: 48px; font-size: 0.98rem;" onclick="resumeFullscreenExam()">
+        Quay lại Toàn màn hình &amp; Tiếp tục làm bài
+      </button>
+    </div>
+  </div>
 
   <api-shim></api-shim>
   <script>
@@ -5420,6 +5511,7 @@
 
     const EXAM_QUESTION_COUNT = 40;
     const EXAM_DURATION_SECONDS = 45 * 60; // 45 phút
+    const MAX_EXAM_VIOLATIONS = 5;         // Quá 5 lần rời màn hình sẽ tự thu bài
     const EXAM_SESSION_KEY = 'mmt_active_exam_v1';
 
     let examState = {
@@ -5430,12 +5522,172 @@
       examCode: '',
       startTime: 0,
       endTime: 0,
+      violationCount: 0,
       questions: [], // [{ id, q, opts: [...], correctIdx }]
       answers: {}    // { qIdx: chosenOptIdx }
     };
 
     let examTimerInterval = null;
     let lastExamPayload = null;
+    let lastViolationTs = 0;
+    let lockdownGraceUntil = 0;
+
+    function isFullscreenSupported() {
+      const el = document.documentElement;
+      return Boolean(el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen);
+    }
+
+    function isInFullscreen() {
+      return Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+    }
+
+    function requestExamFullscreen() {
+      lockdownGraceUntil = Date.now() + 1200;
+      const el = document.documentElement;
+      try {
+        let p = null;
+        if (el.requestFullscreen) p = el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) p = el.webkitRequestFullscreen();
+        else if (el.msRequestFullscreen) p = el.msRequestFullscreen();
+        if (p && typeof p.catch === 'function') p.catch(function() {});
+      } catch (e) {}
+
+      // Trên Chrome/Edge (HTTPS), khóa nhẹ phím Escape để tránh ấn nhầm thoát toàn màn hình
+      try {
+        if (navigator.keyboard && typeof navigator.keyboard.lock === 'function') {
+          navigator.keyboard.lock(['Escape']).catch(function() {});
+        }
+      } catch (e) {}
+    }
+
+    function exitExamFullscreen() {
+      try {
+        if (navigator.keyboard && typeof navigator.keyboard.unlock === 'function') {
+          navigator.keyboard.unlock();
+        }
+      } catch (e) {}
+
+      try {
+        if (isInFullscreen()) {
+          let p = null;
+          if (document.exitFullscreen) p = document.exitFullscreen();
+          else if (document.webkitExitFullscreen) p = document.webkitExitFullscreen();
+          else if (document.msExitFullscreen) p = document.msExitFullscreen();
+          if (p && typeof p.catch === 'function') p.catch(function() {});
+        }
+      } catch (e) {}
+    }
+
+    function updateViolationPillUI() {
+      const pill = document.getElementById('exam-violation-pill');
+      if (!pill) return;
+      const count = examState.violationCount || 0;
+      pill.textContent = `Rời màn hình: ${count} / ${MAX_EXAM_VIOLATIONS}`;
+      pill.classList.toggle('is-violation', count > 0);
+    }
+
+    function showExamLockOverlay(reasonText, countAsViolation) {
+      if (!examState.active || examState.submitted) return;
+      const now = Date.now();
+
+      if (countAsViolation) {
+        if (now < lockdownGraceUntil) return;
+        if (now - lastViolationTs < 1600) return;
+        lastViolationTs = now;
+        examState.violationCount = (examState.violationCount || 0) + 1;
+        saveActiveExamSession();
+        updateViolationPillUI();
+
+        if (examState.violationCount >= MAX_EXAM_VIOLATIONS) {
+          hideExamLockOverlay();
+          submitTimedExam(`Tự động thu bài (rời màn hình ${examState.violationCount} lần)`);
+          return;
+        }
+      }
+
+      const overlay = document.getElementById('exam-lock-overlay');
+      const desc = document.getElementById('exam-lock-desc');
+      const counter = document.getElementById('exam-lock-counter');
+      if (desc && reasonText) desc.textContent = reasonText;
+      if (counter) {
+        counter.textContent = `Cảnh báo vi phạm: ${examState.violationCount || 0} / ${MAX_EXAM_VIOLATIONS} lần (đến ${MAX_EXAM_VIOLATIONS} lần tự động thu bài)`;
+      }
+      if (overlay) overlay.classList.remove('hidden');
+    }
+
+    function hideExamLockOverlay() {
+      const overlay = document.getElementById('exam-lock-overlay');
+      if (overlay) overlay.classList.add('hidden');
+    }
+
+    function resumeFullscreenExam() {
+      requestExamFullscreen();
+      hideExamLockOverlay();
+    }
+
+    function handleFullscreenChange() {
+      if (!examState.active || examState.submitted) return;
+      if (isFullscreenSupported() && !isInFullscreen()) {
+        showExamLockOverlay('Bạn đã thoát chế độ Toàn màn hình trong khi chưa nộp bài. Vui lòng bật lại Toàn màn hình để mở khóa đề thi.', true);
+      }
+    }
+
+    function handleExamVisibilityChange() {
+      if (!examState.active || examState.submitted) return;
+      if (document.hidden) {
+        showExamLockOverlay('Hệ thống phát hiện bạn vừa chuyển sang tab hoặc cửa sổ khác! Hành động này đã được ghi nhận.', true);
+      }
+    }
+
+    function handleExamWindowBlur() {
+      if (!examState.active || examState.submitted) return;
+      showExamLockOverlay('Bạn vừa rời khỏi cửa sổ làm bài kiểm tra! Vui lòng quay lại chế độ Toàn màn hình để tiếp tục.', true);
+    }
+
+    function blockExamContextOrCopy(e) {
+      if (examState.active && !examState.submitted) {
+        e.preventDefault();
+      }
+    }
+
+    function blockExamShortcuts(e) {
+      if (!examState.active || examState.submitted) return;
+      const key = (e.key || '').toLowerCase();
+      const ctrl = e.ctrlKey || e.metaKey;
+      if (
+        key === 'f12' ||
+        (ctrl && ['c', 'x', 'p', 's', 'u', 'f'].includes(key)) ||
+        (ctrl && e.shiftKey && ['i', 'j', 'c'].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    }
+
+    function enableExamLockdown() {
+      window.addEventListener('beforeunload', handleExamBeforeUnload);
+      document.addEventListener('fullscreenchange', handleFullscreenChange);
+      document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+      document.addEventListener('visibilitychange', handleExamVisibilityChange);
+      window.addEventListener('blur', handleExamWindowBlur);
+      document.addEventListener('contextmenu', blockExamContextOrCopy);
+      document.addEventListener('copy', blockExamContextOrCopy);
+      document.addEventListener('cut', blockExamContextOrCopy);
+      document.addEventListener('keydown', blockExamShortcuts);
+    }
+
+    function disableExamLockdown() {
+      window.removeEventListener('beforeunload', handleExamBeforeUnload);
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
+      document.removeEventListener('visibilitychange', handleExamVisibilityChange);
+      window.removeEventListener('blur', handleExamWindowBlur);
+      document.removeEventListener('contextmenu', blockExamContextOrCopy);
+      document.removeEventListener('copy', blockExamContextOrCopy);
+      document.removeEventListener('cut', blockExamContextOrCopy);
+      document.removeEventListener('keydown', blockExamShortcuts);
+      hideExamLockOverlay();
+      exitExamFullscreen();
+    }
 
     function saveActiveExamSession() {
       try {
@@ -5516,17 +5768,19 @@
         examCode: `MĐ-${randCode}`,
         startTime: now,
         endTime: now + EXAM_DURATION_SECONDS * 1000,
+        violationCount: 0,
         questions: buildShuffledExamQuestions(),
         answers: {}
       };
 
+      requestExamFullscreen();
       saveActiveExamSession();
-      enterActiveExamView();
+      enterActiveExamView(false);
     }
 
-    function enterActiveExamView() {
+    function enterActiveExamView(isRestored) {
       document.body.classList.add('exam-in-progress');
-      window.addEventListener('beforeunload', handleExamBeforeUnload);
+      enableExamLockdown();
 
       const startScreen = document.getElementById('exam-start-screen');
       const activeScreen = document.getElementById('exam-active-screen');
@@ -5547,8 +5801,13 @@
 
       renderExamQuestions();
       updateExamProgressUI();
+      updateViolationPillUI();
       startExamCountdown();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (isRestored && isFullscreenSupported() && !isInFullscreen()) {
+        showExamLockOverlay('Phiên làm bài của bạn vừa được khôi phục. Nhấn nút bên dưới để bật lại chế độ Toàn màn hình và tiếp tục.', false);
+      }
     }
 
     function startExamCountdown() {
@@ -5697,7 +5956,7 @@
       examState.submitted = true;
       examState.active = false;
       if (examTimerInterval) clearInterval(examTimerInterval);
-      window.removeEventListener('beforeunload', handleExamBeforeUnload);
+      disableExamLockdown();
       saveActiveExamSession();
 
       const total = examState.questions.length || EXAM_QUESTION_COUNT;
@@ -5715,6 +5974,9 @@
       const elapsedSec = Math.min(EXAM_DURATION_SECONDS, Math.max(1, Math.round((Date.now() - examState.startTime) / 1000)));
       const durationText = formatDurationVN(elapsedSec);
       const submittedAt = new Date().toLocaleString('vi-VN');
+      const violations = examState.violationCount || 0;
+      const baseReason = reason || 'Học sinh nộp bài';
+      const fullReason = `${baseReason} | Rời màn hình: ${violations} lần`;
 
       let grade = 'Chưa đạt';
       if (score10 >= 8.0) grade = 'Giỏi';
@@ -5733,7 +5995,8 @@
         durationText: durationText,
         answeredCount: answeredCount,
         examCode: examState.examCode,
-        submitReason: reason || 'Học sinh nộp bài'
+        violationCount: violations,
+        submitReason: fullReason
       };
 
       // Chuyển sang màn hình phiếu điểm (vẫn giữ ẩn lý thuyết cho đến khi học sinh bấm quay lại)
@@ -5866,7 +6129,8 @@
         const saved = JSON.parse(raw);
         if (saved && saved.active && !saved.submitted && Array.isArray(saved.questions) && saved.questions.length > 0) {
           examState = saved;
-          enterActiveExamView();
+          if (typeof examState.violationCount !== 'number') examState.violationCount = 0;
+          enterActiveExamView(true);
         }
       } catch (e) {}
     }
