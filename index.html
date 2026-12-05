@@ -3250,6 +3250,77 @@
       }
     }
 
+    /* Desktop Split Workspace for 40-Question Exam (>= 1024px) */
+    .exam-workspace {
+      display: grid;
+      gap: 18px;
+      align-items: start;
+    }
+    #exam-question-list .quiz-card {
+      scroll-margin-top: 175px;
+    }
+    .exam-sidebar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .exam-sidebar-actions .btn {
+      flex: 1 1 120px;
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    @media (min-width: 960px) {
+      .exam-rules-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .exam-result-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      body.exam-in-progress .page-grid {
+        max-width: 1280px;
+      }
+      .exam-workspace {
+        grid-template-columns: minmax(0, 1fr) 296px;
+        gap: 22px;
+      }
+      .exam-main-col {
+        order: 1;
+        min-width: 0;
+        display: grid;
+        gap: 18px;
+      }
+      .exam-side-col {
+        order: 2;
+        position: sticky;
+        top: 176px;
+        max-height: calc(100vh - 196px);
+        overflow-y: auto;
+      }
+      .exam-side-col .exam-nav-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .exam-side-col .exam-q-dot {
+        height: 36px;
+        font-size: 0.82rem;
+      }
+      .exam-side-col .exam-sidebar-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .exam-side-col .exam-sidebar-actions .btn {
+        width: 100%;
+      }
+    }
+
     @media (max-width: 360px) {
       .exam-rules-grid { grid-template-columns: 1fr; }
       .exam-nav-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -4327,29 +4398,47 @@
           </div>
         </div>
 
-        <!-- 40-Question Navigator (Collapsible on Mobile) -->
-        <details class="exam-nav-panel" id="exam-nav-details" open>
-          <summary class="exam-nav-summary">
-            <span style="display: inline-flex; align-items: center; gap: 6px;">
-              <svg class="details-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-              <span id="exam-nav-summary-text">Bảng chọn nhanh 40 câu hỏi (0 / 40)</span>
-            </span>
-            <span class="quiz-nav-legend" aria-hidden="true">
-              <span class="legend-item"><span class="legend-swatch"></span>Chưa chọn</span>
-              <span class="legend-item"><span class="legend-swatch" style="background: var(--primary); border-color: var(--primary);"></span>Đã chọn</span>
-            </span>
-          </summary>
-          <div class="exam-nav-grid" id="exam-nav-grid"></div>
-        </details>
+        <!-- Exam Workspace: 2 Columns on Desktop (Questions + Sticky 40-Q Sidebar), 1 Column on Mobile -->
+        <div class="exam-workspace">
+          <!-- 40-Question Navigator (Sticky Right Sidebar on Desktop, Collapsible Top Bar on Mobile) -->
+          <div class="exam-side-col">
+            <details class="exam-nav-panel" id="exam-nav-details" open>
+              <summary class="exam-nav-summary">
+                <span style="display: inline-flex; align-items: center; gap: 6px;">
+                  <svg class="details-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  <span id="exam-nav-summary-text">Bảng chọn nhanh 40 câu hỏi (0 / 40)</span>
+                </span>
+                <span class="quiz-nav-legend" aria-hidden="true">
+                  <span class="legend-item"><span class="legend-swatch"></span>Chưa chọn</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background: var(--primary); border-color: var(--primary);"></span>Đã chọn</span>
+                </span>
+              </summary>
+              <div class="exam-nav-grid" id="exam-nav-grid"></div>
+              <div class="exam-sidebar-actions">
+                <button type="button" class="btn btn-subtle" onclick="jumpToFirstUnansweredExam()">
+                  Tìm câu chưa làm
+                </button>
+                <button type="button" class="btn btn-submit-exam" onclick="requestSubmitExam()">
+                  Nộp bài kiểm tra
+                </button>
+              </div>
+            </details>
+          </div>
 
-        <!-- 40 Exam Question Cards -->
-        <div class="quiz-list" id="exam-question-list"></div>
+          <!-- 40 Exam Question Cards -->
+          <div class="exam-main-col">
+            <div class="quiz-list" id="exam-question-list"></div>
 
-        <!-- Bottom Submit Bar -->
-        <div style="display: flex; justify-content: flex-end;">
-          <button type="button" class="btn btn-submit-exam" onclick="requestSubmitExam()">
-            Hoàn thành &amp; Nộp bài kiểm tra
-          </button>
+            <!-- Bottom Submit Bar -->
+            <div style="display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-subtle" onclick="jumpToFirstUnansweredExam()">
+                Kiểm tra câu chưa làm
+              </button>
+              <button type="button" class="btn btn-submit-exam" onclick="requestSubmitExam()">
+                Hoàn thành &amp; Nộp bài kiểm tra
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -6085,7 +6174,19 @@
 
     function scrollToExamQuestion(qIdx) {
       const el = document.getElementById(`exam-card-${qIdx}`);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function jumpToFirstUnansweredExam() {
+      if (!examState.active || examState.submitted) return;
+      const total = examState.questions.length;
+      for (let i = 0; i < total; i++) {
+        if (typeof examState.answers[i] !== 'number') {
+          scrollToExamQuestion(i);
+          return;
+        }
+      }
+      requestSubmitExam();
     }
 
     function selectExamOption(qIdx, oIdx) {
