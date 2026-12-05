@@ -3038,7 +3038,8 @@
       -webkit-backdrop-filter: blur(18px);
       display: grid;
       place-items: center;
-      padding: 20px;
+      overflow-y: auto;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
     }
     .exam-lock-card {
       width: min(520px, 100%);
@@ -3047,17 +3048,17 @@
       border: 1.5px solid rgba(248, 113, 113, 0.55);
       border-top: 5px solid #ef4444;
       border-radius: 22px;
-      padding: clamp(22px, 4vw, 34px);
+      padding: clamp(20px, 4vw, 34px);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       display: grid;
-      gap: 16px;
+      gap: 14px;
       text-align: center;
       justify-items: center;
     }
     .exam-lock-emblem {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
       background: rgba(239, 68, 68, 0.18);
       border: 1.5px solid rgba(248, 113, 113, 0.45);
       color: #fca5a5;
@@ -3067,14 +3068,14 @@
     }
     .exam-lock-card h3 {
       margin: 0;
-      font-size: 1.32rem;
+      font-size: clamp(1.15rem, 1rem + 0.8vw, 1.35rem);
       font-weight: 800;
       color: #ffffff;
     }
     .exam-lock-card p {
       margin: 0;
-      font-size: 0.94rem;
-      line-height: 1.6;
+      font-size: 0.92rem;
+      line-height: 1.58;
       color: #cbd5e1;
     }
     .exam-lock-counter {
@@ -3084,8 +3085,174 @@
       border: 1px solid rgba(248, 113, 113, 0.45);
       color: #fecaca;
       font-family: var(--font-mono);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 800;
+    }
+
+    .exam-nav-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      min-height: 32px;
+    }
+    .exam-nav-summary::-webkit-details-marker { display: none; }
+    .exam-nav-panel[open] .exam-nav-summary {
+      margin-bottom: 10px;
+    }
+    .exam-nav-panel[open] .details-chevron {
+      transform: rotate(90deg);
+    }
+
+    /* Mobile-optimized Exam & Inputs (Phones <= 640px) */
+    @media (max-width: 640px) {
+      .text-input, .search-input, .self-check-input {
+        font-size: 16px;
+      }
+      body.exam-in-progress .topbar-inner {
+        padding: 7px 12px;
+      }
+      body.exam-in-progress .brand-sub {
+        display: none;
+      }
+      body.exam-in-progress .topbar-exam-pill {
+        padding: 5px 10px;
+        font-size: 0.74rem;
+      }
+      body.exam-in-progress .page-grid {
+        padding: 10px;
+      }
+      .exam-start-card {
+        padding: 16px 14px;
+        gap: 14px;
+      }
+      .exam-rules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .exam-rule-tile {
+        padding: 10px;
+        gap: 8px;
+      }
+      .exam-rule-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+      }
+      .exam-rule-tile strong { font-size: 0.78rem; }
+      .exam-rule-tile span { font-size: 0.7rem; }
+      .exam-form-box {
+        padding: 14px;
+      }
+      .exam-form-box .field-group {
+        max-width: 100% !important;
+        flex: 1 1 100%;
+      }
+      .exam-form-box .btn-submit-exam {
+        width: 100%;
+        min-height: 48px;
+      }
+
+      .exam-sticky-bar {
+        top: 54px;
+        padding: 10px 12px;
+        gap: 8px;
+        border-radius: 14px;
+      }
+      .exam-sticky-top {
+        gap: 8px;
+      }
+      .exam-student-meta {
+        gap: 5px;
+        width: 100%;
+      }
+      .exam-student-name {
+        font-size: 0.88rem;
+      }
+      #exam-active-code {
+        display: none;
+      }
+      .exam-meta-pill {
+        padding: 3px 8px;
+        font-size: 0.7rem;
+      }
+      .exam-controls-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .exam-timer-box {
+        padding: 6px 12px;
+        font-size: 1.05rem;
+        border-radius: 10px;
+      }
+      .exam-controls-right .btn-submit-exam {
+        min-height: 40px;
+        padding: 6px 16px;
+        font-size: 0.86rem;
+        flex: 1;
+      }
+      .exam-nav-panel {
+        padding: 10px 12px;
+      }
+      .exam-nav-grid {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .exam-q-dot {
+        height: 32px;
+        font-size: 0.74rem;
+        touch-action: manipulation;
+      }
+      .exam-confirm-banner {
+        padding: 12px 14px;
+        font-size: 0.88rem;
+      }
+      .exam-confirm-banner > div:last-child {
+        width: 100%;
+      }
+      .exam-confirm-banner .btn {
+        flex: 1;
+      }
+      .exam-result-card {
+        padding: 18px 14px;
+      }
+      .exam-result-hero {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .exam-score-big {
+        width: 100%;
+        justify-content: center;
+      }
+      .exam-result-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .exam-stat-box {
+        padding: 10px 12px;
+      }
+      .exam-stat-box strong {
+        font-size: 1rem;
+      }
+      .exam-result-card .result-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .exam-result-card .result-actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .exam-rules-grid { grid-template-columns: 1fr; }
+      .exam-nav-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -4160,17 +4327,20 @@
           </div>
         </div>
 
-        <!-- 40-Question Navigator -->
-        <div class="exam-nav-panel">
-          <div class="quiz-nav-head">
-            <span>Danh sách 40 câu hỏi (nhấn số câu để chuyển nhanh):</span>
-            <div class="quiz-nav-legend" aria-hidden="true">
+        <!-- 40-Question Navigator (Collapsible on Mobile) -->
+        <details class="exam-nav-panel" id="exam-nav-details" open>
+          <summary class="exam-nav-summary">
+            <span style="display: inline-flex; align-items: center; gap: 6px;">
+              <svg class="details-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              <span id="exam-nav-summary-text">Bảng chọn nhanh 40 câu hỏi (0 / 40)</span>
+            </span>
+            <span class="quiz-nav-legend" aria-hidden="true">
               <span class="legend-item"><span class="legend-swatch"></span>Chưa chọn</span>
               <span class="legend-item"><span class="legend-swatch" style="background: var(--primary); border-color: var(--primary);"></span>Đã chọn</span>
-            </div>
-          </div>
+            </span>
+          </summary>
           <div class="exam-nav-grid" id="exam-nav-grid"></div>
-        </div>
+        </details>
 
         <!-- 40 Exam Question Cards -->
         <div class="quiz-list" id="exam-question-list"></div>
@@ -4266,7 +4436,7 @@
         Bạn vừa thoát chế độ Toàn màn hình hoặc chuyển sang cửa sổ/tab khác. Hãy quay lại chế độ Toàn màn hình để tiếp tục làm bài.
       </p>
       <div class="exam-lock-counter" id="exam-lock-counter">Cảnh báo vi phạm: 0 / 5 lần</div>
-      <button type="button" class="btn btn-submit-exam" style="width: 100%; min-height: 48px; font-size: 0.98rem;" onclick="resumeFullscreenExam()">
+      <button type="button" id="exam-lock-resume-btn" class="btn btn-submit-exam" style="width: 100%; min-height: 48px; font-size: 0.96rem;" onclick="resumeFullscreenExam()">
         Quay lại Toàn màn hình &amp; Tiếp tục làm bài
       </button>
     </div>
@@ -5532,6 +5702,12 @@
     let lastViolationTs = 0;
     let lockdownGraceUntil = 0;
 
+    function isMobileExamDevice() {
+      const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      const ua = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+      return Boolean(coarse || ua || window.innerWidth <= 768);
+    }
+
     function isFullscreenSupported() {
       const el = document.documentElement;
       return Boolean(el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen);
@@ -5592,7 +5768,8 @@
 
       if (countAsViolation) {
         if (now < lockdownGraceUntil) return;
-        if (now - lastViolationTs < 1600) return;
+        const minGap = isMobileExamDevice() ? 2500 : 1600;
+        if (now - lastViolationTs < minGap) return;
         lastViolationTs = now;
         examState.violationCount = (examState.violationCount || 0) + 1;
         saveActiveExamSession();
@@ -5608,9 +5785,15 @@
       const overlay = document.getElementById('exam-lock-overlay');
       const desc = document.getElementById('exam-lock-desc');
       const counter = document.getElementById('exam-lock-counter');
+      const resumeBtn = document.getElementById('exam-lock-resume-btn');
       if (desc && reasonText) desc.textContent = reasonText;
       if (counter) {
         counter.textContent = `Cảnh báo vi phạm: ${examState.violationCount || 0} / ${MAX_EXAM_VIOLATIONS} lần (đến ${MAX_EXAM_VIOLATIONS} lần tự động thu bài)`;
+      }
+      if (resumeBtn) {
+        resumeBtn.textContent = isFullscreenSupported()
+          ? `Quay lại Toàn màn hình & Tiếp tục làm bài`
+          : `Xác nhận & Tiếp tục làm bài`;
       }
       if (overlay) overlay.classList.remove('hidden');
     }
@@ -5641,6 +5824,8 @@
 
     function handleExamWindowBlur() {
       if (!examState.active || examState.submitted) return;
+      // Trên điện thoại, blur dễ kích hoạt nhầm khi xoay màn hình hoặc chạm thanh thông báo -> ưu tiên visibilitychange
+      if (isMobileExamDevice()) return;
       showExamLockOverlay('Bạn vừa rời khỏi cửa sổ làm bài kiểm tra! Vui lòng quay lại chế độ Toàn màn hình để tiếp tục.', true);
     }
 
@@ -5803,6 +5988,13 @@
       updateExamProgressUI();
       updateViolationPillUI();
       startExamCountdown();
+
+      // Trên màn hình điện thoại nhỏ, thu gọn mặc định bảng 40 số câu để thấy ngay Câu 01
+      const navDetails = document.getElementById('exam-nav-details');
+      if (navDetails) {
+        navDetails.open = window.innerWidth > 640;
+      }
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       if (isRestored && isFullscreenSupported() && !isInFullscreen()) {
@@ -5925,8 +6117,10 @@
       const answeredCount = Object.keys(examState.answers).length;
       const pill = document.getElementById('exam-answered-pill');
       const fill = document.getElementById('exam-progress-fill');
+      const navSummary = document.getElementById('exam-nav-summary-text');
       if (pill) pill.textContent = `Đã chọn: ${answeredCount} / ${total}`;
       if (fill) fill.style.width = `${Math.round((answeredCount / total) * 100)}%`;
+      if (navSummary) navSummary.textContent = `Bảng chọn nhanh ${total} câu hỏi (${answeredCount} / ${total})`;
     }
 
     function requestSubmitExam() {
