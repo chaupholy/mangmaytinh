@@ -2632,6 +2632,388 @@
       }
       .reveal-item { opacity: 1; transform: none; }
     }
+
+    /* =====================================================================
+       SECTION 4: TIMED 40-QUESTION REGULAR EXAM (45 MINUTES + GOOGLE SHEETS)
+       ===================================================================== */
+    body.exam-in-progress .hero,
+    body.exam-in-progress #ly-thuyet,
+    body.exam-in-progress #bai-tap,
+    body.exam-in-progress #trac-nghiem,
+    body.exam-in-progress .topbar-nav,
+    body.exam-in-progress #topbar-progress-pill {
+      display: none !important;
+    }
+
+    .topbar-exam-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #074f66, #0a7f8c);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    body.exam-in-progress .topbar-exam-pill {
+      display: inline-flex;
+    }
+
+    .nav-pill.is-exam {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28);
+    }
+    .nav-pill.is-exam:hover {
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+    }
+
+    .exam-start-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #eef9fb 0%, #f4f6ff 55%, #fff9eb 100%);
+      border: 1.5px solid rgba(10, 127, 140, 0.28);
+      border-top: 5px solid var(--primary);
+      border-radius: var(--radius-xl);
+      padding: clamp(20px, 3vw, 32px);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      gap: 20px;
+    }
+    [data-theme="dark"] .exam-start-card {
+      background: linear-gradient(135deg, #102436 0%, #15213a 55%, #232232 100%);
+      border-color: rgba(34, 193, 214, 0.30);
+    }
+
+    .exam-rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+    }
+    .exam-rule-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .exam-rule-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .exam-rule-tile strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .exam-rule-tile span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .exam-form-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 14px;
+    }
+
+    /* Sticky Active Exam Control Bar */
+    .exam-sticky-bar {
+      position: sticky;
+      top: 66px;
+      z-index: 45;
+      background: linear-gradient(135deg, #06283b 0%, #084d65 55%, #0a7886 100%);
+      color: #ffffff;
+      border: 1.5px solid rgba(153, 246, 228, 0.30);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: 0 12px 30px rgba(6, 40, 59, 0.25);
+      display: grid;
+      gap: 12px;
+    }
+
+    .exam-sticky-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .exam-student-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .exam-student-name {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: #ffffff;
+    }
+    .exam-meta-pill {
+      padding: 4px 11px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e6fbff;
+    }
+
+    .exam-controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .exam-timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(153, 246, 228, 0.45);
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #d2fff3;
+      font-variant-numeric: tabular-nums;
+    }
+    .exam-timer-box.is-warn {
+      background: rgba(245, 158, 11, 0.28);
+      border-color: #fcd34d;
+      color: #fef08a;
+    }
+    .exam-timer-box.is-danger {
+      background: rgba(220, 38, 38, 0.38);
+      border-color: #fca5a5;
+      color: #ffe4e6;
+      animation: examPulse 1s ease-in-out infinite;
+    }
+    @keyframes examPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .btn-submit-exam {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border: 0;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.35);
+    }
+    .btn-submit-exam:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .exam-confirm-banner {
+      background: #fff7ed;
+      border: 1.5px solid #fb923c;
+      border-radius: 14px;
+      padding: 14px 18px;
+      color: #7c2d12;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    [data-theme="dark"] .exam-confirm-banner {
+      background: rgba(234, 88, 12, 0.18);
+      border-color: #fb923c;
+      color: #fed7aa;
+    }
+
+    .exam-nav-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .exam-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 6px;
+    }
+    .exam-q-dot {
+      height: 34px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--dur-fast) var(--ease-out);
+    }
+    .exam-q-dot:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .exam-q-dot.is-answered {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .option-btn.opt-selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--on-primary-soft);
+      font-weight: 700;
+      box-shadow: 0 0 0 2px rgba(10, 127, 140, 0.18);
+    }
+    .option-btn.opt-selected .option-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Official Exam Result Slip */
+    .exam-result-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-top: 6px solid var(--primary);
+      border-radius: var(--radius-xl);
+      padding: clamp(20px, 3vw, 32px);
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      gap: 20px;
+    }
+    .exam-result-card[data-status="ok"] { border-top-color: var(--emerald); }
+    .exam-result-card[data-status="alert"] { border-top-color: var(--rose); }
+
+    .exam-result-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .exam-score-big {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 12px 22px;
+      border-radius: 16px;
+      background: var(--primary-soft);
+      color: var(--on-primary-soft);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: clamp(1.9rem, 1.4rem + 1.5vw, 2.7rem);
+      line-height: 1;
+    }
+    .exam-result-card[data-status="ok"] .exam-score-big {
+      background: var(--emerald-soft);
+      color: var(--on-emerald-soft);
+    }
+    .exam-result-card[data-status="alert"] .exam-score-big {
+      background: var(--rose-soft);
+      color: var(--on-rose-soft);
+    }
+    .exam-score-big small {
+      font-size: 0.45em;
+      opacity: 0.75;
+    }
+
+    .exam-result-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    .exam-stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: grid;
+      gap: 4px;
+    }
+    .exam-stat-box span {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+    .exam-stat-box strong {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sheets-status-box {
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .sheets-status-box.is-ok {
+      background: var(--emerald-soft);
+      border-color: rgba(21, 128, 86, 0.35);
+      color: var(--on-emerald-soft);
+    }
+    .sheets-status-box.is-warn {
+      background: var(--amber-soft);
+      border-color: rgba(194, 120, 3, 0.35);
+      color: var(--on-amber-soft);
+    }
+    .sheets-status-box.is-err {
+      background: var(--rose-soft);
+      border-color: rgba(200, 35, 51, 0.35);
+      color: var(--on-rose-soft);
+    }
+
+    .exam-security-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--on-primary-soft);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -2654,12 +3036,14 @@
       </a>
 
       <div class="topbar-nav" id="topbar-nav">
-        <a href="#ly-thuyet" class="topbar-link is-active" data-section="ly-thuyet">Lý thuyết (6 bài)</a>
-        <a href="#bai-tap" class="topbar-link" data-section="bai-tap">Bài tập Subnetting</a>
-        <a href="#trac-nghiem" class="topbar-link" data-section="trac-nghiem">Trắc nghiệm 75 câu</a>
+        <a href="#ly-thuyet" class="topbar-link is-active" data-section="ly-thuyet">Lý thuyết</a>
+        <a href="#bai-tap" class="topbar-link" data-section="bai-tap">Subnetting</a>
+        <a href="#trac-nghiem" class="topbar-link" data-section="trac-nghiem">Ôn trắc nghiệm</a>
+        <a href="#kiem-tra" class="topbar-link" data-section="kiem-tra">Kiểm tra 40 câu</a>
       </div>
 
       <div class="topbar-actions">
+        <span class="topbar-exam-pill" id="topbar-exam-pill">Đang thi · 45:00</span>
         <span class="mini-progress-pill" id="topbar-progress-pill" title="Tiến độ hoàn thành bài học">
           <span class="mini-progress-dot" aria-hidden="true"></span>
           <span id="topbar-lessons-count">0/6 bài</span>
@@ -2729,6 +3113,10 @@
           <a href="#trac-nghiem" class="nav-pill">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             Luyện đề Trắc nghiệm
+          </a>
+          <a href="#kiem-tra" class="nav-pill is-exam">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Kiểm tra 40 câu (45 phút)
           </a>
         </nav>
       </div>
@@ -3580,6 +3968,198 @@
           <a href="#ly-thuyet" class="btn btn-secondary">
             Xem lại lý thuyết trọng tâm
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: REGULAR TIMED EXAM (40 QUESTIONS / 45 MINUTES -> GOOGLE SHEETS) -->
+    <section id="kiem-tra" class="section-surface">
+      <div class="section-header">
+        <div class="section-heading-group">
+          <span class="chip" data-status="warning">Phần 4 · Kiểm tra thường xuyên (Tính điểm)</span>
+          <h2 class="section-title">Bài kiểm tra trắc nghiệm 40 câu — 45 phút</h2>
+          <p class="section-desc">
+            Hệ thống lấy ngẫu nhiên <strong>40 câu hỏi</strong> từ ngân hàng 75 câu, tự động xáo trộn thứ tự câu hỏi và các đáp án A–B–C–D. Kết quả sau khi nộp sẽ tự động gửi về bảng điểm Google Sheets của giáo viên.
+          </p>
+        </div>
+      </div>
+
+      <!-- STEP 1: STUDENT INFO & START SCREEN -->
+      <div id="exam-start-screen" class="exam-start-card">
+        <div class="exam-rules-grid">
+          <div class="exam-rule-tile">
+            <span class="exam-rule-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </span>
+            <div>
+              <strong>40 câu trắc nghiệm</strong>
+              <span>Ngẫu nhiên từ 75 câu (0,25 đ/câu)</span>
+            </div>
+          </div>
+          <div class="exam-rule-tile">
+            <span class="exam-rule-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <div>
+              <strong>Thời gian 45 phút</strong>
+              <span>Tự động thu bài khi hết giờ</span>
+            </div>
+          </div>
+          <div class="exam-rule-tile">
+            <span class="exam-rule-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            </span>
+            <div>
+              <strong>Đề thi bảo mật</strong>
+              <span>Trộn đáp án A–D · Ẩn lời giải</span>
+            </div>
+          </div>
+          <div class="exam-rule-tile">
+            <span class="exam-rule-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+            </span>
+            <div>
+              <strong>Lưu Google Sheets</strong>
+              <span>Ghi điểm tự động khi nộp bài</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="exam-form-box" onsubmit="startTimedExam(event)" novalidate>
+          <div>
+            <h3 class="card-title" style="margin: 0;">Nhập thông tin học sinh để bắt đầu làm bài</h3>
+            <p class="kpi-caption" style="margin-top: 4px;">Khi bấm bắt đầu, các phần Lý thuyết và Ôn tập sẽ tạm ẩn để đảm bảo tính nghiêm túc trong suốt 45 phút làm bài.</p>
+          </div>
+          <div class="form-row">
+            <div class="field-group">
+              <label class="field-label" for="exam-student-name">Họ và tên học sinh *</label>
+              <input type="text" id="exam-student-name" class="text-input" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" required>
+            </div>
+            <div class="field-group" style="max-width: 240px;">
+              <label class="field-label" for="exam-student-class">Lớp *</label>
+              <input type="text" id="exam-student-class" class="text-input" placeholder="Ví dụ: CNTT K18A / 11A1" autocomplete="organization" required>
+            </div>
+            <button type="submit" class="btn btn-submit-exam" style="min-height: 44px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Bắt đầu làm bài (45:00)
+            </button>
+          </div>
+          <p id="exam-start-error" class="form-feedback is-error hidden" role="alert"></p>
+        </form>
+      </div>
+
+      <!-- STEP 2: ACTIVE TIMED EXAM -->
+      <div id="exam-active-screen" class="hidden" style="display: grid; gap: 18px;">
+        <div class="exam-sticky-bar">
+          <div class="exam-sticky-top">
+            <div class="exam-student-meta">
+              <span class="exam-student-name" id="exam-active-student">Học sinh</span>
+              <span class="exam-meta-pill" id="exam-active-class">Lớp</span>
+              <span class="exam-meta-pill" id="exam-active-code">MĐ-0000</span>
+              <span class="exam-meta-pill" id="exam-answered-pill">Đã chọn: 0 / 40</span>
+            </div>
+            <div class="exam-controls-right">
+              <div class="exam-timer-box" id="exam-timer-box" aria-live="off" title="Thời gian còn lại">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span id="exam-timer-display">45:00</span>
+              </div>
+              <button type="button" class="btn btn-submit-exam" onclick="requestSubmitExam()">
+                Nộp bài
+              </button>
+            </div>
+          </div>
+          <div class="quiz-progress-bar" style="background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.2);" aria-hidden="true">
+            <div class="quiz-progress-fill" id="exam-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Inline Submit Confirmation -->
+        <div id="exam-confirm-banner" class="exam-confirm-banner hidden" role="alert">
+          <div id="exam-confirm-text" style="font-weight: 700;">Bạn có chắc chắn muốn nộp bài ngay bây giờ không?</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn btn-submit-exam" style="min-height: 38px; padding: 6px 16px;" onclick="submitTimedExam('Học sinh nộp bài')">
+              Xác nhận nộp bài
+            </button>
+            <button type="button" class="btn btn-subtle" style="min-height: 38px; padding: 6px 14px;" onclick="cancelSubmitExam()">
+              Tiếp tục làm bài
+            </button>
+          </div>
+        </div>
+
+        <!-- 40-Question Navigator -->
+        <div class="exam-nav-panel">
+          <div class="quiz-nav-head">
+            <span>Danh sách 40 câu hỏi (nhấn số câu để chuyển nhanh):</span>
+            <div class="quiz-nav-legend" aria-hidden="true">
+              <span class="legend-item"><span class="legend-swatch"></span>Chưa chọn</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--primary); border-color: var(--primary);"></span>Đã chọn</span>
+            </div>
+          </div>
+          <div class="exam-nav-grid" id="exam-nav-grid"></div>
+        </div>
+
+        <!-- 40 Exam Question Cards -->
+        <div class="quiz-list" id="exam-question-list"></div>
+
+        <!-- Bottom Submit Bar -->
+        <div style="display: flex; justify-content: flex-end;">
+          <button type="button" class="btn btn-submit-exam" onclick="requestSubmitExam()">
+            Hoàn thành &amp; Nộp bài kiểm tra
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: OFFICIAL EXAM RESULT SLIP -->
+      <div id="exam-result-screen" class="hidden">
+        <div class="exam-result-card" id="exam-result-card" data-status="ok" aria-live="polite">
+          <div class="exam-result-hero">
+            <div>
+              <span class="chip" id="exam-result-grade-chip">Hoàn thành bài kiểm tra</span>
+              <h3 class="card-title" id="exam-result-student-title" style="margin-top: 8px;">Kết quả bài kiểm tra thường xuyên</h3>
+              <p class="kpi-caption" id="exam-result-meta" style="margin-top: 4px;"></p>
+            </div>
+            <div class="exam-score-big" id="exam-result-score10">0.00 <small>/ 10</small></div>
+          </div>
+
+          <div class="exam-result-stats">
+            <div class="exam-stat-box">
+              <span>Số câu đúng</span>
+              <strong id="exam-res-correct" style="color: var(--emerald);">0 / 40</strong>
+            </div>
+            <div class="exam-stat-box">
+              <span>Sai / Chưa làm</span>
+              <strong id="exam-res-wrong" style="color: var(--rose);">0 câu</strong>
+            </div>
+            <div class="exam-stat-box">
+              <span>Tỉ lệ chính xác</span>
+              <strong id="exam-res-pct">0%</strong>
+            </div>
+            <div class="exam-stat-box">
+              <span>Thời gian làm bài</span>
+              <strong id="exam-res-duration">00 phút 00 giây</strong>
+            </div>
+          </div>
+
+          <div class="exam-security-note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Đáp án chi tiết của 40 câu hỏi được ẩn sau khi nộp nhằm đảm bảo bảo mật đề kiểm tra cho các lớp khác.</span>
+          </div>
+
+          <div class="sheets-status-box" id="exam-sheets-status">
+            <span id="exam-sheets-msg">Đang chuẩn bị gửi kết quả về Google Sheets...</span>
+            <button type="button" class="btn btn-secondary hidden" id="exam-retry-sheets-btn" style="min-height: 36px; padding: 6px 14px; font-size: 0.84rem;" onclick="retrySendExamToSheets()">
+              Thử gửi lại
+            </button>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="exam-copy-btn" onclick="copyExamSummary(this)">
+              Sao chép phiếu điểm
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="exitExamToStudy()">
+              Quay lại trang ôn tập
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -4833,6 +5413,465 @@
     }
 
     // =========================================================================
+    // SECTION 4: TIMED 40-QUESTION REGULAR EXAM (45 MINUTES + GOOGLE SHEETS)
+    // =========================================================================
+    // Giáo viên dán URL Google Apps Script Web App (/exec) vào dòng dưới đây:
+    const GOOGLE_SHEET_WEBAPP_URL = `https://script.google.com/macros/s/AKfycbz3trZGsAVGSQZE1qpY4nyhSKUByKV13634tq5Dtxv3hvfb51OGThi1fuDcAhRaR49LQg/exec`;
+
+    const EXAM_QUESTION_COUNT = 40;
+    const EXAM_DURATION_SECONDS = 45 * 60; // 45 phút
+    const EXAM_SESSION_KEY = 'mmt_active_exam_v1';
+
+    let examState = {
+      active: false,
+      submitted: false,
+      studentName: '',
+      studentClass: '',
+      examCode: '',
+      startTime: 0,
+      endTime: 0,
+      questions: [], // [{ id, q, opts: [...], correctIdx }]
+      answers: {}    // { qIdx: chosenOptIdx }
+    };
+
+    let examTimerInterval = null;
+    let lastExamPayload = null;
+
+    function saveActiveExamSession() {
+      try {
+        if (examState.active && !examState.submitted) {
+          sessionStorage.setItem(EXAM_SESSION_KEY, JSON.stringify(examState));
+        } else {
+          sessionStorage.removeItem(EXAM_SESSION_KEY);
+        }
+      } catch (e) {}
+    }
+
+    function handleExamBeforeUnload(e) {
+      if (examState.active && !examState.submitted) {
+        e.preventDefault();
+        e.returnValue = 'Bạn đang trong giờ làm bài kiểm tra. Rời trang có thể làm gián đoạn bài làm.';
+        return e.returnValue;
+      }
+    }
+
+    function buildShuffledExamQuestions() {
+      const picked = shuffleArray(QUESTION_BANK).slice(0, EXAM_QUESTION_COUNT);
+      return picked.map(function(item) {
+        const indexedOpts = item.opts.map(function(text, idx) {
+          return { text: text, isCorrect: idx === item.ans };
+        });
+        const shuffled = shuffleArray(indexedOpts);
+        const correctIdx = shuffled.findIndex(function(o) { return o.isCorrect; });
+        return {
+          id: item.id,
+          q: item.q,
+          opts: shuffled.map(function(o) { return o.text; }),
+          correctIdx: correctIdx
+        };
+      });
+    }
+
+    function formatMMSS(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds));
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
+    function formatDurationVN(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds));
+      const mm = Math.floor(s / 60);
+      const ss = s % 60;
+      return `${String(mm).padStart(2, '0')} phút ${String(ss).padStart(2, '0')} giây`;
+    }
+
+    function startTimedExam(event) {
+      if (event) event.preventDefault();
+      const nameInput = document.getElementById('exam-student-name');
+      const classInput = document.getElementById('exam-student-class');
+      const errEl = document.getElementById('exam-start-error');
+      if (!nameInput || !classInput || !errEl) return;
+
+      const studentName = nameInput.value.trim();
+      const studentClass = classInput.value.trim();
+
+      if (!studentName || !studentClass) {
+        errEl.classList.remove('hidden');
+        errEl.textContent = `Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu làm bài.`;
+        if (!studentName) nameInput.focus();
+        else classInput.focus();
+        return;
+      }
+
+      errEl.classList.add('hidden');
+
+      const now = Date.now();
+      const randCode = Math.floor(1000 + Math.random() * 9000);
+      examState = {
+        active: true,
+        submitted: false,
+        studentName: studentName,
+        studentClass: studentClass,
+        examCode: `MĐ-${randCode}`,
+        startTime: now,
+        endTime: now + EXAM_DURATION_SECONDS * 1000,
+        questions: buildShuffledExamQuestions(),
+        answers: {}
+      };
+
+      saveActiveExamSession();
+      enterActiveExamView();
+    }
+
+    function enterActiveExamView() {
+      document.body.classList.add('exam-in-progress');
+      window.addEventListener('beforeunload', handleExamBeforeUnload);
+
+      const startScreen = document.getElementById('exam-start-screen');
+      const activeScreen = document.getElementById('exam-active-screen');
+      const resultScreen = document.getElementById('exam-result-screen');
+      const confirmBanner = document.getElementById('exam-confirm-banner');
+
+      if (startScreen) startScreen.classList.add('hidden');
+      if (resultScreen) resultScreen.classList.add('hidden');
+      if (confirmBanner) confirmBanner.classList.add('hidden');
+      if (activeScreen) activeScreen.classList.remove('hidden');
+
+      const nameEl = document.getElementById('exam-active-student');
+      const classEl = document.getElementById('exam-active-class');
+      const codeEl = document.getElementById('exam-active-code');
+      if (nameEl) nameEl.textContent = examState.studentName;
+      if (classEl) classEl.textContent = `Lớp: ${examState.studentClass}`;
+      if (codeEl) codeEl.textContent = examState.examCode;
+
+      renderExamQuestions();
+      updateExamProgressUI();
+      startExamCountdown();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startExamCountdown() {
+      if (examTimerInterval) clearInterval(examTimerInterval);
+
+      function tick() {
+        if (!examState.active || examState.submitted) {
+          clearInterval(examTimerInterval);
+          return;
+        }
+        const remaining = Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000));
+        const timeStr = formatMMSS(remaining);
+
+        const display = document.getElementById('exam-timer-display');
+        const box = document.getElementById('exam-timer-box');
+        const topPill = document.getElementById('topbar-exam-pill');
+        if (display) display.textContent = timeStr;
+        if (topPill) topPill.textContent = `${examState.studentClass} · ${timeStr}`;
+        if (box) {
+          box.classList.toggle('is-warn', remaining <= 600 && remaining > 300);
+          box.classList.toggle('is-danger', remaining <= 300);
+        }
+
+        if (remaining <= 0) {
+          clearInterval(examTimerInterval);
+          submitTimedExam('Hết thời gian 45 phút (tự động nộp)');
+        }
+      }
+
+      tick();
+      examTimerInterval = setInterval(tick, 1000);
+    }
+
+    function renderExamQuestions() {
+      const list = document.getElementById('exam-question-list');
+      if (!list) return;
+      const total = examState.questions.length;
+
+      list.innerHTML = examState.questions.map(function(item, qIdx) {
+        const chosen = examState.answers[qIdx];
+        const isChosen = typeof chosen === 'number';
+        const qNumLabel = String(qIdx + 1).padStart(2, '0');
+        const statusChip = isChosen
+          ? `<span class="chip">Đã chọn đáp án ${LETTERS[chosen]}</span>`
+          : `<span class="chip" data-status="warning">Chưa chọn</span>`;
+
+        const optionsHtml = item.opts.map(function(optText, oIdx) {
+          const selCls = chosen === oIdx ? ' opt-selected' : '';
+          return `<button type="button" class="option-btn${selCls}" onclick="selectExamOption(${qIdx}, ${oIdx})">
+            <span class="option-letter">${LETTERS[oIdx]}</span>
+            <span>${optText}</span>
+          </button>`;
+        }).join('');
+
+        return `<article class="quiz-card" id="exam-card-${qIdx}">
+          <div class="quiz-q-header">
+            <div class="quiz-q-badge-group">
+              <span class="quiz-q-num">CÂU ${qNumLabel}</span>
+              <span class="quiz-q-of">Câu ${qIdx + 1} / ${total}</span>
+            </div>
+            ${statusChip}
+          </div>
+          <div class="quiz-q-box">
+            <h3 class="quiz-q-text">${item.q}</h3>
+          </div>
+          <div class="options-grid">
+            ${optionsHtml}
+          </div>
+        </article>`;
+      }).join('');
+
+      renderExamNavGrid();
+    }
+
+    function renderExamNavGrid() {
+      const grid = document.getElementById('exam-nav-grid');
+      if (!grid) return;
+      grid.innerHTML = examState.questions.map(function(_, qIdx) {
+        const answered = typeof examState.answers[qIdx] === 'number';
+        return `<button type="button" class="exam-q-dot${answered ? ' is-answered' : ''}" onclick="scrollToExamQuestion(${qIdx})" title="Đi tới câu ${qIdx + 1}">${qIdx + 1}</button>`;
+      }).join('');
+    }
+
+    function scrollToExamQuestion(qIdx) {
+      const el = document.getElementById(`exam-card-${qIdx}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function selectExamOption(qIdx, oIdx) {
+      if (!examState.active || examState.submitted) return;
+      examState.answers[qIdx] = oIdx;
+      saveActiveExamSession();
+
+      // Cập nhật trực tiếp thẻ câu hỏi hiện tại để mượt trên điện thoại (không vẽ lại cả 40 câu)
+      const card = document.getElementById(`exam-card-${qIdx}`);
+      if (card) {
+        const chip = card.querySelector('.quiz-q-header .chip');
+        if (chip) {
+          chip.removeAttribute('data-status');
+          chip.textContent = `Đã chọn đáp án ${LETTERS[oIdx]}`;
+        }
+        const btns = card.querySelectorAll('.option-btn');
+        btns.forEach(function(b, idx) {
+          b.classList.toggle('opt-selected', idx === oIdx);
+        });
+      }
+
+      const navBtns = document.querySelectorAll('#exam-nav-grid .exam-q-dot');
+      if (navBtns[qIdx]) navBtns[qIdx].classList.add('is-answered');
+      updateExamProgressUI();
+    }
+
+    function updateExamProgressUI() {
+      const total = examState.questions.length || EXAM_QUESTION_COUNT;
+      const answeredCount = Object.keys(examState.answers).length;
+      const pill = document.getElementById('exam-answered-pill');
+      const fill = document.getElementById('exam-progress-fill');
+      if (pill) pill.textContent = `Đã chọn: ${answeredCount} / ${total}`;
+      if (fill) fill.style.width = `${Math.round((answeredCount / total) * 100)}%`;
+    }
+
+    function requestSubmitExam() {
+      if (!examState.active || examState.submitted) return;
+      const total = examState.questions.length || EXAM_QUESTION_COUNT;
+      const answeredCount = Object.keys(examState.answers).length;
+      const unanswered = total - answeredCount;
+      const banner = document.getElementById('exam-confirm-banner');
+      const txt = document.getElementById('exam-confirm-text');
+      if (!banner || !txt) return;
+
+      txt.textContent = unanswered > 0
+        ? `Bạn mới làm ${answeredCount}/${total} câu (còn ${unanswered} câu chưa chọn). Bạn có chắc chắn muốn nộp bài ngay không?`
+        : `Bạn đã hoàn thành đủ ${total}/${total} câu hỏi. Xác nhận nộp bài và ghi kết quả lên Google Sheets?`;
+
+      banner.classList.remove('hidden');
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function cancelSubmitExam() {
+      const banner = document.getElementById('exam-confirm-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function submitTimedExam(reason) {
+      if (!examState.active || examState.submitted) return;
+      examState.submitted = true;
+      examState.active = false;
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      window.removeEventListener('beforeunload', handleExamBeforeUnload);
+      saveActiveExamSession();
+
+      const total = examState.questions.length || EXAM_QUESTION_COUNT;
+      let correctCount = 0;
+      for (let i = 0; i < total; i++) {
+        if (examState.answers[i] === examState.questions[i].correctIdx) {
+          correctCount++;
+        }
+      }
+
+      const answeredCount = Object.keys(examState.answers).length;
+      const wrongOrSkipped = total - correctCount;
+      const score10 = Math.round((correctCount / total) * 1000) / 100;
+      const percent = Math.round((correctCount / total) * 100);
+      const elapsedSec = Math.min(EXAM_DURATION_SECONDS, Math.max(1, Math.round((Date.now() - examState.startTime) / 1000)));
+      const durationText = formatDurationVN(elapsedSec);
+      const submittedAt = new Date().toLocaleString('vi-VN');
+
+      let grade = 'Chưa đạt';
+      if (score10 >= 8.0) grade = 'Giỏi';
+      else if (score10 >= 6.5) grade = 'Khá';
+      else if (score10 >= 5.0) grade = 'Trung bình';
+
+      lastExamPayload = {
+        submittedAt: submittedAt,
+        studentName: examState.studentName,
+        studentClass: examState.studentClass,
+        correctCount: correctCount,
+        totalQuestions: total,
+        score10: score10,
+        percent: percent,
+        grade: grade,
+        durationText: durationText,
+        answeredCount: answeredCount,
+        examCode: examState.examCode,
+        submitReason: reason || 'Học sinh nộp bài'
+      };
+
+      // Chuyển sang màn hình phiếu điểm (vẫn giữ ẩn lý thuyết cho đến khi học sinh bấm quay lại)
+      const activeScreen = document.getElementById('exam-active-screen');
+      const resultScreen = document.getElementById('exam-result-screen');
+      const confirmBanner = document.getElementById('exam-confirm-banner');
+      if (activeScreen) activeScreen.classList.add('hidden');
+      if (confirmBanner) confirmBanner.classList.add('hidden');
+      if (resultScreen) resultScreen.classList.remove('hidden');
+
+      const card = document.getElementById('exam-result-card');
+      const gradeChip = document.getElementById('exam-result-grade-chip');
+      const titleEl = document.getElementById('exam-result-student-title');
+      const metaEl = document.getElementById('exam-result-meta');
+      const scoreEl = document.getElementById('exam-result-score10');
+      const corEl = document.getElementById('exam-res-correct');
+      const wrgEl = document.getElementById('exam-res-wrong');
+      const pctEl = document.getElementById('exam-res-pct');
+      const durEl = document.getElementById('exam-res-duration');
+
+      if (card) card.dataset.status = score10 >= 5.0 ? 'ok' : 'alert';
+      if (gradeChip) {
+        gradeChip.dataset.status = score10 >= 5.0 ? '' : 'alert';
+        gradeChip.textContent = `Xếp loại: ${grade}`;
+      }
+      if (titleEl) titleEl.textContent = `${examState.studentName} — Lớp ${examState.studentClass}`;
+      if (metaEl) metaEl.textContent = `Mã đề: ${examState.examCode} · Nộp lúc: ${submittedAt} · ${lastExamPayload.submitReason}`;
+      if (scoreEl) scoreEl.innerHTML = `${score10.toFixed(2)} <small>/ 10</small>`;
+      if (corEl) corEl.textContent = `${correctCount} / ${total}`;
+      if (wrgEl) wrgEl.textContent = `${wrongOrSkipped} câu`;
+      if (pctEl) pctEl.textContent = `${percent}%`;
+      if (durEl) durEl.textContent = durationText;
+
+      const topPill = document.getElementById('topbar-exam-pill');
+      if (topPill) topPill.textContent = `Đã nộp · ${score10.toFixed(2)}/10`;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      sendExamResultToSheets(lastExamPayload);
+    }
+
+    async function sendExamResultToSheets(payload) {
+      const box = document.getElementById('exam-sheets-status');
+      const msg = document.getElementById('exam-sheets-msg');
+      const retryBtn = document.getElementById('exam-retry-sheets-btn');
+      if (!box || !msg || !retryBtn) return;
+
+      const url = (GOOGLE_SHEET_WEBAPP_URL || '').trim();
+      if (!url) {
+        box.className = 'sheets-status-box is-warn';
+        msg.textContent = `Chưa cấu hình link Google Sheets (biến GOOGLE_SHEET_WEBAPP_URL đang trống). Hãy bấm "Sao chép phiếu điểm" để lưu lại kết quả.`;
+        retryBtn.classList.add('hidden');
+        return;
+      }
+
+      box.className = 'sheets-status-box';
+      msg.textContent = `Đang gửi kết quả bài kiểm tra lên Google Sheets...`;
+      retryBtn.classList.add('hidden');
+
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          box.className = 'sheets-status-box is-ok';
+          msg.textContent = `✓ Đã ghi nhận kết quả của ${payload.studentName} (${payload.score10.toFixed(2)}/10) vào Google Sheets thành công!`;
+          retryBtn.classList.add('hidden');
+          return;
+        }
+        throw new Error(`HTTP ${res.status}`);
+      } catch (err) {
+        // Fallback no-cors cho trường hợp trình duyệt chặn đọc phản hồi redirect của Apps Script
+        try {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          box.className = 'sheets-status-box is-ok';
+          msg.textContent = `✓ Đã gửi kết quả của ${payload.studentName} (${payload.score10.toFixed(2)}/10) tới Google Sheets.`;
+          retryBtn.classList.add('hidden');
+        } catch (err2) {
+          box.className = 'sheets-status-box is-err';
+          msg.textContent = `✕ Không thể kết nối Google Sheets (có thể mất mạng). Vui lòng bấm "Thử gửi lại" hoặc sao chép phiếu điểm gửi giáo viên.`;
+          retryBtn.classList.remove('hidden');
+        }
+      }
+    }
+
+    function retrySendExamToSheets() {
+      if (lastExamPayload) sendExamResultToSheets(lastExamPayload);
+    }
+
+    function copyExamSummary(btn) {
+      if (!lastExamPayload) return;
+      const p = lastExamPayload;
+      const summary = `PHIẾU ĐIỂM KIỂM TRA THƯỜNG XUYÊN - MẠNG MÁY TÍNH (MH09)\nHọ và tên: ${p.studentName}\nLớp: ${p.studentClass}\nMã đề: ${p.examCode}\nSố câu đúng: ${p.correctCount}/${p.totalQuestions} (${p.percent}%)\nĐiểm số: ${p.score10.toFixed(2)} / 10 (${p.grade})\nThời gian làm bài: ${p.durationText}\nThời điểm nộp: ${p.submittedAt}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).then(function() {
+          if (btn) {
+            const old = btn.textContent;
+            btn.textContent = `✓ Đã sao chép phiếu điểm`;
+            setTimeout(function() { btn.textContent = old; }, 2500);
+          }
+        }).catch(function() {});
+      }
+    }
+
+    function exitExamToStudy() {
+      document.body.classList.remove('exam-in-progress');
+      const startScreen = document.getElementById('exam-start-screen');
+      const activeScreen = document.getElementById('exam-active-screen');
+      const resultScreen = document.getElementById('exam-result-screen');
+      if (activeScreen) activeScreen.classList.add('hidden');
+      if (resultScreen) resultScreen.classList.add('hidden');
+      if (startScreen) startScreen.classList.remove('hidden');
+
+      const section = document.getElementById('kiem-tra');
+      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function restoreActiveExamIfAny() {
+      try {
+        const raw = sessionStorage.getItem(EXAM_SESSION_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved && saved.active && !saved.submitted && Array.isArray(saved.questions) && saved.questions.length > 0) {
+          examState = saved;
+          enterActiveExamView();
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
     // BOOTSTRAP
     // =========================================================================
     function initApp() {
@@ -4848,6 +5887,7 @@
       syncLessonButtons();
       applyLockView();
       startNewQuiz(true);
+      restoreActiveExamIfAny();
 
       initScrollFeatures();
       initRevealObserver();
