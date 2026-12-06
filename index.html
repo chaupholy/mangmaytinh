@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,10 +9,13 @@
   <meta name="artifact-type" content="narrative">
   <meta name="design-style" content="edtech-modern">
   <title> Mạng Máy Tính — Lý thuyết, Subnetting &amp; Trắc nghiệm 75 câu</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a7f8c'/%3E%3Ccircle cx='16' cy='9' r='3' fill='%23d3fff3'/%3E%3Ccircle cx='9' cy='22' r='3' fill='%23fff'/%3E%3Ccircle cx='23' cy='22' r='3' fill='%23fff'/%3E%3Cpath d='M14.5 11.5L10.5 19.5M17.5 11.5L21.5 19.5M12 22H20' stroke='%23d3fff3' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a7f8c'/%3E%3Ccircle cx='16' cy='9' r='3' fill='%23d3fff3'/%3E%3Ccircle cx='9' cy='22' r='3' fill='%23fff'/%3E%3Ccircle cx='23' cy='22' r='3' fill='%23fff'/%3E%3Cpath d='M14.5 11.5L10.5 19.5M17.5 11.5L21.5 19.5M12 22H20' stroke='%23d3fff3' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet">
   <script>
     (function () {
       try {
@@ -19,7 +23,7 @@
         if (saved === 'dark' || saved === 'light') {
           document.documentElement.setAttribute('data-theme', saved);
         }
-      } catch (e) {}
+      } catch (e) { }
     })();
   </script>
   <style>
@@ -149,7 +153,11 @@
     /* =====================================================================
        BASE RESET & TYPOGRAPHY
        ===================================================================== */
-    *, *::before, *::after { box-sizing: border-box; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
     html {
       scroll-behavior: smooth;
@@ -175,15 +183,25 @@
       transition: background-color var(--dur-mid) var(--ease-out), color var(--dur-mid) var(--ease-out);
     }
 
-    button, input, select, textarea { font-family: inherit; }
-    a { color: inherit; }
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
 
     :focus-visible {
       outline: 3px solid var(--primary);
       outline-offset: 2px;
     }
 
-    .hidden { display: none !important; }
+    .hidden {
+      display: none !important;
+    }
 
     /* =====================================================================
        READING PROGRESS BAR & STICKY TOPBAR
@@ -198,6 +216,7 @@
       background: transparent;
       pointer-events: none;
     }
+
     .scroll-progress-bar {
       height: 100%;
       width: 0%;
@@ -236,6 +255,7 @@
       color: var(--ink);
       flex-shrink: 0;
     }
+
     .brand-icon {
       width: 34px;
       height: 34px;
@@ -247,6 +267,7 @@
       justify-content: center;
       box-shadow: 0 4px 12px rgba(10, 127, 140, 0.25);
     }
+
     .brand-sub {
       display: block;
       font-size: 0.68rem;
@@ -266,6 +287,7 @@
       border-radius: var(--radius-full);
       padding: 4px;
     }
+
     .topbar-link {
       text-decoration: none;
       font-size: 0.84rem;
@@ -276,9 +298,11 @@
       transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
       white-space: nowrap;
     }
+
     .topbar-link:hover {
       color: var(--ink);
     }
+
     .topbar-link.is-active {
       background: var(--surface);
       color: var(--primary);
@@ -305,6 +329,7 @@
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
+
     .mini-progress-dot {
       width: 7px;
       height: 7px;
@@ -324,15 +349,19 @@
       justify-content: center;
       cursor: pointer;
       transition: background-color var(--dur-fast) var(--ease-out),
-                  border-color var(--dur-fast) var(--ease-out),
-                  transform var(--dur-fast) var(--ease-out);
+        border-color var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out);
     }
+
     .theme-btn:hover {
       background: var(--surface-2);
       border-color: var(--primary);
       color: var(--primary);
     }
-    .theme-btn:active { transform: scale(0.95); }
+
+    .theme-btn:active {
+      transform: scale(0.95);
+    }
 
     /* =====================================================================
        PAGE LAYOUT SHELL
@@ -344,7 +373,10 @@
       display: grid;
       gap: clamp(22px, 3vw, 34px);
     }
-    .page-grid > * { min-width: 0; }
+
+    .page-grid>* {
+      min-width: 0;
+    }
 
     /* =====================================================================
        HERO BANNER
@@ -369,6 +401,7 @@
       pointer-events: none;
       overflow: hidden;
     }
+
     .hero-bg-art svg {
       position: absolute;
       right: -30px;
@@ -377,6 +410,7 @@
       height: auto;
       opacity: 0.24;
     }
+
     .hero::after {
       content: "";
       position: absolute;
@@ -414,14 +448,17 @@
       color: var(--on-emerald-soft);
       white-space: nowrap;
     }
+
     .chip[data-status="info"] {
       background: var(--primary-soft);
       color: var(--on-primary-soft);
     }
+
     .chip[data-status="warning"] {
       background: var(--amber-soft);
       color: var(--on-amber-soft);
     }
+
     .chip[data-status="alert"] {
       background: var(--rose-soft);
       color: var(--on-rose-soft);
@@ -432,6 +469,7 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ecfeff;
     }
+
     .hero .chip[data-status="info"] {
       background: #baf7e8;
       border-color: transparent;
@@ -447,6 +485,7 @@
       text-wrap: balance;
       color: #ffffff;
     }
+
     .title-accent {
       background: linear-gradient(90deg, #99f6e4, #e0f2fe);
       -webkit-background-clip: text;
@@ -483,19 +522,22 @@
       font-size: 0.9rem;
       text-decoration: none;
       transition: background-color var(--dur-fast) var(--ease-out),
-                  transform var(--dur-mid) var(--ease-out),
-                  box-shadow var(--dur-mid) var(--ease-out);
+        transform var(--dur-mid) var(--ease-out),
+        box-shadow var(--dur-mid) var(--ease-out);
     }
+
     .nav-pill:hover {
       background: rgba(255, 255, 255, 0.20);
       transform: translateY(-2px);
     }
+
     .nav-pill.is-primary {
       background: #d2fff3;
       border-color: #d2fff3;
       color: #053744;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
     }
+
     .nav-pill.is-primary:hover {
       background: #b0f7e5;
     }
@@ -523,11 +565,13 @@
       align-content: start;
       transition: transform var(--dur-mid) var(--ease-out);
     }
+
     [data-theme="dark"] .status-card {
       background: rgba(15, 27, 42, 0.88);
       color: #edf5fb;
       border-color: rgba(148, 224, 236, 0.20);
     }
+
     .status-card:hover {
       transform: translateY(-2px);
     }
@@ -538,6 +582,7 @@
       justify-content: space-between;
       gap: 8px;
     }
+
     .kpi-icon {
       width: 32px;
       height: 32px;
@@ -549,30 +594,37 @@
       color: #0a7f8c;
       flex-shrink: 0;
     }
+
     [data-theme="dark"] .kpi-icon {
       background: rgba(34, 193, 214, 0.16);
       color: #5ce1f0;
     }
+
     .status-card[data-status="warning"] .kpi-icon {
       background: #fef5e4;
       color: #c27803;
     }
+
     [data-theme="dark"] .status-card[data-status="warning"] .kpi-icon {
       background: rgba(251, 191, 36, 0.16);
       color: #fbbf24;
     }
+
     .status-card[data-status="ok"] .kpi-icon {
       background: #e6f7ef;
       color: #158056;
     }
+
     [data-theme="dark"] .status-card[data-status="ok"] .kpi-icon {
       background: rgba(52, 211, 153, 0.16);
       color: #34d399;
     }
+
     .status-card[data-status="alert"] .kpi-icon {
       background: #fdecee;
       color: #c82333;
     }
+
     [data-theme="dark"] .status-card[data-status="alert"] .kpi-icon {
       background: rgba(248, 113, 113, 0.16);
       color: #f87171;
@@ -585,9 +637,11 @@
       letter-spacing: 0.04em;
       color: #536b7d;
     }
+
     [data-theme="dark"] .kpi-label {
       color: #8ea5ba;
     }
+
     .kpi-value {
       font-weight: 800;
       font-size: clamp(1.38rem, 1.15rem + 0.8vw, 1.85rem);
@@ -596,15 +650,18 @@
       font-variant-numeric: tabular-nums;
       color: inherit;
     }
+
     .kpi-caption {
       margin: 0;
       font-size: 0.8rem;
       color: #5d7384;
       line-height: 1.4;
     }
+
     [data-theme="dark"] .kpi-caption {
       color: #93abc0;
     }
+
     .kpi-caption.is-ok {
       color: var(--emerald);
       font-weight: 600;
@@ -616,9 +673,11 @@
       background: rgba(15, 36, 53, 0.08);
       overflow: hidden;
     }
+
     [data-theme="dark"] .kpi-bar {
       background: rgba(255, 255, 255, 0.1);
     }
+
     .kpi-bar-fill {
       height: 100%;
       width: 0%;
@@ -689,18 +748,26 @@
       border: 1px solid transparent;
       text-decoration: none;
       transition: background-color var(--dur-fast) var(--ease-out),
-                  border-color var(--dur-fast) var(--ease-out),
-                  transform var(--dur-fast) var(--ease-out),
-                  box-shadow var(--dur-mid) var(--ease-out);
+        border-color var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out),
+        box-shadow var(--dur-mid) var(--ease-out);
     }
-    .btn:active:not(:disabled) { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--primary), var(--primary-bright));
       color: var(--on-primary);
       box-shadow: 0 6px 16px rgba(10, 127, 140, 0.22);
     }
+
     .btn-primary:hover:not(:disabled) {
       filter: brightness(1.06);
       transform: translateY(-1px);
@@ -712,6 +779,7 @@
       color: var(--primary);
       border-color: var(--primary);
     }
+
     .btn-secondary:hover:not(:disabled) {
       background: var(--primary-soft);
     }
@@ -721,6 +789,7 @@
       color: var(--ink-secondary);
       border-color: var(--border);
     }
+
     .btn-subtle:hover:not(:disabled) {
       background: var(--surface-3);
       color: var(--ink);
@@ -752,10 +821,12 @@
       cursor: pointer;
       transition: all var(--dur-fast) var(--ease-out);
     }
+
     .filter-btn:hover {
       border-color: var(--primary);
       color: var(--ink);
     }
+
     .filter-btn[aria-pressed="true"] {
       background: var(--primary);
       border-color: var(--primary);
@@ -768,6 +839,7 @@
       flex: 1 1 240px;
       max-width: 340px;
     }
+
     .search-box svg {
       position: absolute;
       left: 13px;
@@ -776,6 +848,7 @@
       color: var(--ink-muted);
       pointer-events: none;
     }
+
     .search-input {
       width: 100%;
       min-height: 42px;
@@ -786,10 +859,14 @@
       color: var(--ink);
       font-size: 0.88rem;
       transition: border-color var(--dur-fast) var(--ease-out),
-                  background-color var(--dur-fast) var(--ease-out),
-                  box-shadow var(--dur-fast) var(--ease-out);
+        background-color var(--dur-fast) var(--ease-out),
+        box-shadow var(--dur-fast) var(--ease-out);
     }
-    .search-input::placeholder { color: var(--ink-muted); }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
     .search-input:focus {
       outline: none;
       background: var(--surface);
@@ -827,9 +904,10 @@
       display: grid;
       gap: 16px;
       transition: transform var(--dur-mid) var(--ease-out),
-                  box-shadow var(--dur-mid) var(--ease-out),
-                  border-color var(--dur-mid) var(--ease-out);
+        box-shadow var(--dur-mid) var(--ease-out),
+        border-color var(--dur-mid) var(--ease-out);
     }
+
     .card::before {
       content: "";
       position: absolute;
@@ -840,14 +918,17 @@
       background: linear-gradient(90deg, var(--primary), var(--primary-bright));
       opacity: 0.85;
     }
+
     .card:hover {
       border-color: var(--border-strong);
       box-shadow: var(--shadow-hover);
       transform: translateY(-2px);
     }
+
     .card.is-completed {
       border-color: rgba(21, 128, 86, 0.35);
     }
+
     .card.is-completed::before {
       background: linear-gradient(90deg, var(--emerald), #34d399);
     }
@@ -882,6 +963,7 @@
       display: grid;
       gap: 10px;
     }
+
     .card-list li {
       position: relative;
       padding-left: 18px;
@@ -889,6 +971,7 @@
       font-size: 0.94rem;
       line-height: 1.6;
     }
+
     .card-list li::before {
       content: "";
       position: absolute;
@@ -900,12 +983,14 @@
       background: var(--primary);
       opacity: 0.85;
     }
+
     .card-list li strong {
       color: var(--ink);
       font-weight: 700;
     }
 
-    .mono, code {
+    .mono,
+    code {
       font-family: var(--font-mono);
       font-size: 0.86em;
       font-weight: 600;
@@ -958,6 +1043,7 @@
       display: grid;
       gap: 5px;
     }
+
     .osi-row {
       width: 100%;
       display: grid;
@@ -973,15 +1059,18 @@
       cursor: pointer;
       transition: all var(--dur-fast) var(--ease-out);
     }
+
     .osi-row:hover {
       border-color: var(--primary);
       transform: translateX(3px);
     }
+
     .osi-row.is-selected {
       background: var(--primary-soft);
       border-color: var(--primary);
       box-shadow: 0 3px 10px rgba(10, 127, 140, 0.14);
     }
+
     .osi-num {
       width: 28px;
       height: 28px;
@@ -995,22 +1084,26 @@
       background: var(--surface-2);
       color: var(--primary);
     }
+
     .osi-row.is-selected .osi-num {
       background: var(--primary);
       color: var(--on-primary);
     }
+
     .osi-name {
       font-size: 0.84rem;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.25;
     }
+
     .osi-name small {
       display: inline;
       font-weight: 500;
       color: var(--ink-muted);
       margin-left: 4px;
     }
+
     .osi-pdu {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -1021,21 +1114,25 @@
       color: var(--ink-muted);
       border: 1px solid var(--border);
     }
+
     .osi-row[data-pdu="Segment"] .osi-pdu {
       background: var(--emerald-soft);
       color: var(--on-emerald-soft);
       border-color: transparent;
     }
+
     .osi-row[data-pdu="Packet"] .osi-pdu {
       background: var(--amber-soft);
       color: var(--on-amber-soft);
       border-color: transparent;
     }
+
     .osi-row[data-pdu="Frame"] .osi-pdu {
       background: var(--indigo-soft);
       color: var(--on-indigo-soft);
       border-color: transparent;
     }
+
     .osi-detail {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1047,7 +1144,10 @@
       display: grid;
       gap: 4px;
     }
-    .osi-detail strong { color: var(--ink); }
+
+    .osi-detail strong {
+      color: var(--ink);
+    }
 
     /* Segmented Control */
     .segmented {
@@ -1057,6 +1157,7 @@
       border-radius: 10px;
       gap: 3px;
     }
+
     .seg-btn {
       min-height: 34px;
       padding: 4px 12px;
@@ -1069,6 +1170,7 @@
       cursor: pointer;
       transition: all var(--dur-fast) var(--ease-out);
     }
+
     .seg-btn[aria-pressed="true"] {
       background: var(--surface);
       color: var(--primary);
@@ -1085,17 +1187,20 @@
       background: var(--surface);
       border: 1px solid var(--border);
     }
+
     .rj45-bar-item {
       display: grid;
       justify-items: center;
       gap: 5px;
     }
+
     .rj45-bar-wire {
       width: 100%;
       height: 22px;
       border-radius: 5px;
       border: 1px solid rgba(15, 36, 53, 0.16);
     }
+
     .rj45-bar-num {
       font-family: var(--font-mono);
       font-size: 0.7rem;
@@ -1108,6 +1213,7 @@
       grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
       gap: 6px;
     }
+
     .wire-pin {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1120,6 +1226,7 @@
       font-weight: 600;
       color: var(--ink);
     }
+
     .wire-swatch {
       width: 14px;
       height: 14px;
@@ -1127,14 +1234,38 @@
       flex-shrink: 0;
       border: 1px solid rgba(15, 36, 53, 0.22);
     }
-    .swatch-green { background: var(--wire-green); }
-    .swatch-green-stripe { background: repeating-linear-gradient(45deg, var(--wire-green), var(--wire-green) 3px, var(--wire-stripe) 3px, var(--wire-stripe) 6px); }
-    .swatch-orange { background: var(--wire-orange); }
-    .swatch-orange-stripe { background: repeating-linear-gradient(45deg, var(--wire-orange), var(--wire-orange) 3px, var(--wire-stripe) 3px, var(--wire-stripe) 6px); }
-    .swatch-blue { background: var(--wire-blue); }
-    .swatch-blue-stripe { background: repeating-linear-gradient(45deg, var(--wire-blue), var(--wire-blue) 3px, var(--wire-stripe) 3px, var(--wire-stripe) 6px); }
-    .swatch-brown { background: var(--wire-brown); }
-    .swatch-brown-stripe { background: repeating-linear-gradient(45deg, var(--wire-brown), var(--wire-brown) 3px, var(--wire-stripe) 3px, var(--wire-stripe) 6px); }
+
+    .swatch-green {
+      background: var(--wire-green);
+    }
+
+    .swatch-green-stripe {
+      background: repeating-linear-gradient(45deg, var(--wire-green), var(--wire-green) 3px, var(--wire-stripe) 3px, var(--wire-stripe) 6px);
+    }
+
+    .swatch-orange {
+      background: var(--wire-orange);
+    }
+
+    .swatch-orange-stripe {
+      background: repeating-linear-gradient(45deg, var(--wire-orange), var(--wire-orange) 3px, var(--wire-stripe) 3px, var(--wire-stripe) 6px);
+    }
+
+    .swatch-blue {
+      background: var(--wire-blue);
+    }
+
+    .swatch-blue-stripe {
+      background: repeating-linear-gradient(45deg, var(--wire-blue), var(--wire-blue) 3px, var(--wire-stripe) 3px, var(--wire-stripe) 6px);
+    }
+
+    .swatch-brown {
+      background: var(--wire-brown);
+    }
+
+    .swatch-brown-stripe {
+      background: repeating-linear-gradient(45deg, var(--wire-brown), var(--wire-brown) 3px, var(--wire-stripe) 3px, var(--wire-stripe) 6px);
+    }
 
     /* Tables & Details */
     .table-wrap {
@@ -1143,18 +1274,22 @@
       border-radius: 12px;
       background: var(--surface);
     }
+
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.85rem;
       font-variant-numeric: tabular-nums;
     }
-    th, td {
+
+    th,
+    td {
       text-align: left;
       padding: 10px 12px;
       border-bottom: 1px solid var(--border);
       color: var(--ink-secondary);
     }
+
     th {
       background: var(--surface-2);
       color: var(--ink-muted);
@@ -1163,8 +1298,14 @@
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
-    td strong { color: var(--ink); }
-    tr:last-child td { border-bottom: 0; }
+
+    td strong {
+      color: var(--ink);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
 
     .details-box {
       border: 1px solid var(--border);
@@ -1172,6 +1313,7 @@
       background: var(--surface-2);
       padding: 0 14px;
     }
+
     .details-summary {
       list-style: none;
       cursor: pointer;
@@ -1184,14 +1326,20 @@
       font-size: 0.88rem;
       color: var(--primary);
     }
-    .details-summary::-webkit-details-marker { display: none; }
+
+    .details-summary::-webkit-details-marker {
+      display: none;
+    }
+
     .details-chevron {
       transition: transform var(--dur-fast) var(--ease-out);
       flex-shrink: 0;
     }
+
     .details-box[open] .details-chevron {
       transform: rotate(90deg);
     }
+
     .details-body {
       padding-bottom: 14px;
       display: grid;
@@ -1219,12 +1367,14 @@
       display: grid;
       gap: 14px;
     }
+
     /* Preserve clean rounded corners with a pseudo top accent bar instead of border-image */
     .binary-lab {
       border-image: none;
       border-top: 1.5px solid rgba(6, 182, 212, 0.36);
       padding-top: 20px;
     }
+
     .binary-lab::before {
       content: "";
       position: absolute;
@@ -1234,6 +1384,7 @@
       height: 5px;
       background: linear-gradient(90deg, #06b6d4 0%, #10b981 52%, #f59e0b 100%);
     }
+
     [data-theme="dark"] .binary-lab {
       background: linear-gradient(135deg, #102a38 0%, #162540 55%, #242636 100%);
       border-color: rgba(34, 193, 214, 0.34);
@@ -1245,6 +1396,7 @@
       align-items: center;
       gap: 11px;
     }
+
     .binary-lab-icon {
       width: 38px;
       height: 38px;
@@ -1257,6 +1409,7 @@
       flex-shrink: 0;
       box-shadow: 0 5px 12px rgba(6, 182, 212, 0.28);
     }
+
     .binary-lab-title {
       margin: 0;
       font-weight: 800;
@@ -1264,6 +1417,7 @@
       color: var(--ink);
       line-height: 1.25;
     }
+
     .binary-lab-sub {
       margin: 2px 0 0;
       font-size: 0.76rem;
@@ -1283,10 +1437,12 @@
       gap: 8px;
       box-shadow: 0 4px 12px rgba(15, 36, 53, 0.05);
     }
+
     [data-theme="dark"] .bin-readout {
       background: rgba(13, 24, 38, 0.85);
       border-color: rgba(34, 193, 214, 0.30);
     }
+
     .bin-readout-main {
       font-family: var(--font-mono);
       font-weight: 800;
@@ -1297,16 +1453,20 @@
       flex-wrap: wrap;
       gap: 6px;
     }
+
     [data-theme="dark"] .bin-readout-main {
       color: #67e8f9;
     }
+
     .bin-readout-dec {
       color: #0e7c5b;
       font-size: 1.15rem;
     }
+
     [data-theme="dark"] .bin-readout-dec {
       color: #34d399;
     }
+
     .bin-readout-hex {
       font-size: 0.78rem;
       font-weight: 700;
@@ -1315,10 +1475,12 @@
       background: #fef3c7;
       color: #92400e;
     }
+
     [data-theme="dark"] .bin-readout-hex {
       background: rgba(251, 191, 36, 0.18);
       color: #fcd34d;
     }
+
     .bin-formula {
       font-family: var(--font-mono);
       font-size: 0.78rem;
@@ -1331,6 +1493,7 @@
       grid-template-columns: repeat(8, minmax(0, 1fr));
       gap: 7px;
     }
+
     .bit-btn {
       min-height: 60px;
       border: 1.5px solid #bae6fd;
@@ -1346,31 +1509,37 @@
       box-shadow: 0 3px 0 #cfe7f5;
       transition: all var(--dur-fast) var(--ease-out);
     }
+
     [data-theme="dark"] .bit-btn {
       background: #132336;
       border-color: #294561;
       box-shadow: 0 3px 0 #0a1420;
     }
+
     .bit-btn:hover {
       border-color: #06b6d4;
       transform: translateY(-2px);
     }
+
     .bit-btn:active {
       transform: translateY(1px);
       box-shadow: none;
     }
+
     .bit-btn[aria-pressed="true"] {
       background: linear-gradient(155deg, #06b6d4 0%, #0d9488 100%);
       border-color: #0891b2;
       color: #ffffff;
       box-shadow: 0 3px 0 #0f6f6a, 0 7px 16px rgba(6, 182, 212, 0.30);
     }
+
     .bit-val {
       font-family: var(--font-mono);
       font-weight: 800;
       font-size: 1.12rem;
       line-height: 1.1;
     }
+
     .bit-weight {
       font-family: var(--font-mono);
       font-size: 0.68rem;
@@ -1380,10 +1549,12 @@
       color: var(--ink-muted);
       background: #f0f9ff;
     }
+
     [data-theme="dark"] .bit-weight {
       background: rgba(255, 255, 255, 0.06);
       color: #9bb4c9;
     }
+
     .bit-btn[aria-pressed="true"] .bit-weight {
       background: rgba(255, 255, 255, 0.22);
       color: #fef08a;
@@ -1395,6 +1566,7 @@
       align-items: center;
       gap: 7px;
     }
+
     .preset-chip {
       border: 1.5px solid var(--border);
       background: var(--surface);
@@ -1407,22 +1579,26 @@
       cursor: pointer;
       transition: all var(--dur-fast) var(--ease-out);
     }
+
     .preset-chip:hover {
       border-color: #06b6d4;
       color: #066873;
       background: #e0f9f8;
       transform: translateY(-1px);
     }
+
     [data-theme="dark"] .preset-chip:hover {
       color: #67e8f9;
       background: rgba(6, 182, 212, 0.18);
     }
+
     .binary-lab .preset-chip.is-active {
       background: linear-gradient(135deg, #f59e0b, #f97316);
       border-color: transparent;
       color: #ffffff;
       box-shadow: 0 4px 10px rgba(245, 158, 11, 0.30);
     }
+
     .binary-lab .preset-chip.is-clear {
       border-style: dashed;
       color: var(--ink-muted);
@@ -1454,10 +1630,12 @@
       gap: 7px;
       transition: all var(--dur-fast) var(--ease-out);
     }
+
     .mark-btn:hover {
       border-color: var(--primary);
       color: var(--primary);
     }
+
     .mark-btn[aria-pressed="true"] {
       background: var(--emerald-soft);
       border-color: rgba(21, 128, 86, 0.35);
@@ -1477,15 +1655,33 @@
       gap: 20px;
       max-width: 720px;
     }
+
     .lock-panel.shake {
       animation: shakeX 340ms var(--ease-out);
     }
+
     @keyframes shakeX {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      45% { transform: translateX(6px); }
-      70% { transform: translateX(-4px); }
-      90% { transform: translateX(4px); }
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      20% {
+        transform: translateX(-6px);
+      }
+
+      45% {
+        transform: translateX(6px);
+      }
+
+      70% {
+        transform: translateX(-4px);
+      }
+
+      90% {
+        transform: translateX(4px);
+      }
     }
 
     .lock-head {
@@ -1541,14 +1737,19 @@
       color: var(--ink);
       font-size: 0.96rem;
       transition: border-color var(--dur-fast) var(--ease-out),
-                  box-shadow var(--dur-fast) var(--ease-out);
+        box-shadow var(--dur-fast) var(--ease-out);
     }
-    .text-input.has-toggle { padding-right: 3rem; }
+
+    .text-input.has-toggle {
+      padding-right: 3rem;
+    }
+
     .text-input:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
+
     .text-input.is-error {
       border-color: var(--rose);
       box-shadow: 0 0 0 3px var(--rose-soft);
@@ -1568,6 +1769,7 @@
       align-items: center;
       justify-content: center;
     }
+
     .pwd-toggle-btn:hover {
       background: var(--surface-2);
       color: var(--ink);
@@ -1579,8 +1781,14 @@
       font-weight: 600;
       margin: 6px 0 0;
     }
-    .form-feedback.is-error { color: var(--rose); }
-    .form-feedback.is-ok { color: var(--emerald); }
+
+    .form-feedback.is-error {
+      color: var(--rose);
+    }
+
+    .form-feedback.is-ok {
+      color: var(--emerald);
+    }
 
     .unlocked-header-bar {
       display: flex;
@@ -1607,15 +1815,18 @@
       display: grid;
       gap: 16px;
     }
+
     [data-theme="dark"] .formula-guide {
       background: linear-gradient(135deg, #0f2735 0%, #14233b 55%, #232535 100%);
       border-color: rgba(34, 193, 214, 0.28);
     }
+
     .formula-steps {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
     }
+
     .formula-step {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1627,9 +1838,19 @@
       gap: 6px;
       align-content: start;
     }
-    .formula-step:nth-child(2) { border-top-color: var(--emerald); }
-    .formula-step:nth-child(3) { border-top-color: var(--amber); }
-    .formula-step:nth-child(4) { border-top-color: var(--indigo); }
+
+    .formula-step:nth-child(2) {
+      border-top-color: var(--emerald);
+    }
+
+    .formula-step:nth-child(3) {
+      border-top-color: var(--amber);
+    }
+
+    .formula-step:nth-child(4) {
+      border-top-color: var(--indigo);
+    }
+
     .formula-step-num {
       display: inline-flex;
       align-items: center;
@@ -1640,9 +1861,19 @@
       text-transform: uppercase;
       color: var(--primary);
     }
-    .formula-step:nth-child(2) .formula-step-num { color: var(--emerald); }
-    .formula-step:nth-child(3) .formula-step-num { color: var(--amber); }
-    .formula-step:nth-child(4) .formula-step-num { color: var(--indigo); }
+
+    .formula-step:nth-child(2) .formula-step-num {
+      color: var(--emerald);
+    }
+
+    .formula-step:nth-child(3) .formula-step-num {
+      color: var(--amber);
+    }
+
+    .formula-step:nth-child(4) .formula-step-num {
+      color: var(--indigo);
+    }
+
     .formula-step-title {
       margin: 0;
       font-size: 0.92rem;
@@ -1650,17 +1881,24 @@
       color: var(--ink);
       line-height: 1.3;
     }
+
     .formula-step-desc {
       margin: 0;
       font-size: 0.82rem;
       color: var(--ink-secondary);
       line-height: 1.5;
     }
+
     @media (max-width: 900px) {
-      .formula-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .formula-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
+
     @media (max-width: 540px) {
-      .formula-steps { grid-template-columns: 1fr; }
+      .formula-steps {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* Exercise Quick Self-Check Box */
@@ -1672,6 +1910,7 @@
       display: grid;
       gap: 10px;
     }
+
     .self-check-title {
       font-size: 0.8rem;
       font-weight: 800;
@@ -1679,12 +1918,14 @@
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
+
     .self-check-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 8px;
       align-items: end;
     }
+
     .self-check-input {
       width: 100%;
       min-height: 38px;
@@ -1697,18 +1938,26 @@
       font-size: 0.84rem;
       font-weight: 600;
     }
+
     .self-check-input:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
+
     .self-check-res {
       font-size: 0.84rem;
       font-weight: 700;
       margin: 0;
     }
-    .self-check-res.is-ok { color: var(--emerald); }
-    .self-check-res.is-err { color: var(--rose); }
+
+    .self-check-res.is-ok {
+      color: var(--emerald);
+    }
+
+    .self-check-res.is-err {
+      color: var(--rose);
+    }
 
     /* Mnemonic highlight box */
     .mnemonic-box {
@@ -1730,12 +1979,14 @@
       display: grid;
       gap: 12px;
     }
+
     .quiz-mode-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
+
     .quiz-mode-label {
       font-size: 0.75rem;
       font-weight: 800;
@@ -1744,6 +1995,7 @@
       color: var(--ink-muted);
       margin-right: 4px;
     }
+
     .mode-pill {
       min-height: 36px;
       padding: 6px 13px;
@@ -1759,25 +2011,30 @@
       gap: 6px;
       transition: all var(--dur-fast) var(--ease-out);
     }
+
     .mode-pill:hover:not(:disabled) {
       border-color: var(--primary);
       color: var(--primary);
     }
+
     .mode-pill[aria-pressed="true"] {
       background: var(--primary);
       border-color: var(--primary);
       color: var(--on-primary);
       box-shadow: 0 4px 10px rgba(10, 127, 140, 0.22);
     }
+
     .mode-pill.is-wrong-mode[aria-pressed="true"] {
       background: var(--rose);
       border-color: var(--rose);
       color: #ffffff;
     }
+
     .mode-pill:disabled {
       opacity: 0.5;
       cursor: not-allowed;
     }
+
     .mode-count-badge {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -1787,6 +2044,7 @@
       background: var(--rose-soft);
       color: var(--on-rose-soft);
     }
+
     .mode-pill[aria-pressed="true"] .mode-count-badge {
       background: rgba(255, 255, 255, 0.25);
       color: #ffffff;
@@ -1805,6 +2063,7 @@
       display: grid;
       gap: 18px;
     }
+
     .subnet-lab::before {
       content: "";
       position: absolute;
@@ -1825,11 +2084,13 @@
       padding-bottom: 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     }
+
     .subnet-lab-head-left {
       display: flex;
       align-items: flex-start;
       gap: 14px;
     }
+
     .subnet-lab-icon {
       width: 46px;
       height: 46px;
@@ -1842,6 +2103,7 @@
       justify-content: center;
       flex-shrink: 0;
     }
+
     .subnet-lab-kicker {
       display: inline-block;
       font-size: 0.7rem;
@@ -1851,22 +2113,26 @@
       color: #99f6e4;
       margin-bottom: 2px;
     }
+
     .subnet-lab .card-title {
       color: #ffffff;
       margin: 0;
       font-size: clamp(1.16rem, 1.05rem + 0.45vw, 1.38rem);
     }
+
     .subnet-lab .kpi-caption {
       color: rgba(232, 248, 255, 0.88);
       margin-top: 4px;
       font-size: 0.88rem;
     }
+
     .subnet-lab .field-label {
       color: #dff7fb;
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
+
     .subnet-lab .text-input {
       background: rgba(255, 255, 255, 0.97);
       color: #0f2435;
@@ -1875,10 +2141,12 @@
       font-weight: 700;
       box-shadow: 0 4px 12px rgba(4, 28, 42, 0.16);
     }
+
     .subnet-lab .text-input:focus {
       border-color: #99f6e4;
       box-shadow: 0 0 0 3px rgba(153, 246, 228, 0.30);
     }
+
     [data-theme="dark"] .subnet-lab .text-input {
       background: #0d1b2a;
       color: #edf5fb;
@@ -1888,17 +2156,20 @@
     .subnet-lab .kpi-label {
       color: #bceef5;
     }
+
     .subnet-lab .preset-chip {
       background: rgba(255, 255, 255, 0.13);
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: #ffffff;
       padding: 5px 12px;
     }
+
     .subnet-lab .preset-chip:hover {
       background: #baf7e8;
       border-color: #baf7e8;
       color: #053744;
     }
+
     .subnet-lab .form-feedback.is-error {
       background: rgba(200, 35, 51, 0.26);
       border: 1px solid rgba(252, 165, 165, 0.45);
@@ -1924,11 +2195,13 @@
       display: grid;
       gap: 4px;
     }
+
     [data-theme="dark"] .subnet-stat {
       background: rgba(13, 25, 40, 0.88);
       border-color: rgba(92, 225, 240, 0.20);
       border-left-color: #22c1d6;
     }
+
     .subnet-stat-label {
       font-size: 0.7rem;
       font-weight: 800;
@@ -1936,9 +2209,11 @@
       letter-spacing: 0.04em;
       color: #516a7d;
     }
+
     [data-theme="dark"] .subnet-stat-label {
       color: #8ea5ba;
     }
+
     .subnet-stat-val {
       font-family: var(--font-mono);
       font-weight: 800;
@@ -1946,15 +2221,21 @@
       color: #0f2435;
       word-break: break-word;
     }
+
     [data-theme="dark"] .subnet-stat-val {
       color: #ecf4fb;
     }
 
     @media (max-width: 820px) {
-      .subnet-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .subnet-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
+
     @media (max-width: 520px) {
-      .subnet-results { grid-template-columns: 1fr; }
+      .subnet-results {
+        grid-template-columns: 1fr;
+      }
     }
 
     .binary-and-block {
@@ -1970,9 +2251,19 @@
       white-space: pre;
       box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
     }
-    .bit-net { color: #5ce1f0; font-weight: 700; }
-    .bit-host { color: #fbbf24; }
-    .bit-sep { color: #64748b; }
+
+    .bit-net {
+      color: #5ce1f0;
+      font-weight: 700;
+    }
+
+    .bit-host {
+      color: #fbbf24;
+    }
+
+    .bit-sep {
+      color: #64748b;
+    }
 
     .exercise-grid {
       display: grid;
@@ -2006,6 +2297,7 @@
       display: grid;
       gap: 16px;
     }
+
     [data-theme="dark"] .quiz-topbar {
       background: linear-gradient(135deg, #112437 0%, #17243e 100%);
       border-color: rgba(34, 193, 214, 0.30);
@@ -2026,6 +2318,7 @@
       gap: 12px;
       flex: 1 1 480px;
     }
+
     .quiz-metric {
       display: flex;
       align-items: center;
@@ -2036,6 +2329,7 @@
       padding: 12px 14px;
       box-shadow: var(--shadow-sm);
     }
+
     .quiz-metric-icon {
       width: 40px;
       height: 40px;
@@ -2047,18 +2341,22 @@
       background: var(--primary-soft);
       color: var(--primary);
     }
+
     .quiz-metric[data-tone="score"] .quiz-metric-icon {
       background: var(--emerald-soft);
       color: var(--emerald);
     }
+
     .quiz-metric[data-tone="attempts"] .quiz-metric-icon {
       background: var(--indigo-soft);
       color: var(--indigo);
     }
+
     .quiz-metric-body {
       display: grid;
       gap: 1px;
     }
+
     .quiz-metric-label {
       font-size: 0.7rem;
       font-weight: 800;
@@ -2066,6 +2364,7 @@
       letter-spacing: 0.045em;
       color: var(--ink-muted);
     }
+
     .quiz-metric-val {
       font-weight: 800;
       font-size: 1.32rem;
@@ -2073,6 +2372,7 @@
       font-variant-numeric: tabular-nums;
       color: var(--ink);
     }
+
     .quiz-metric[data-tone="score"] .quiz-metric-val {
       color: var(--emerald);
     }
@@ -2084,6 +2384,7 @@
       border: 1.5px solid rgba(10, 127, 140, 0.28);
       box-shadow: var(--shadow-sm);
     }
+
     #quiz-status-chip::before {
       content: "";
       width: 8px;
@@ -2097,6 +2398,7 @@
       display: grid;
       gap: 6px;
     }
+
     .quiz-progress-meta {
       display: flex;
       justify-content: space-between;
@@ -2105,11 +2407,13 @@
       font-weight: 700;
       color: var(--ink-secondary);
     }
+
     .quiz-progress-pct {
       font-family: var(--font-mono);
       font-weight: 800;
       color: var(--primary);
     }
+
     .quiz-progress-bar {
       height: 10px;
       border-radius: var(--radius-full);
@@ -2117,10 +2421,12 @@
       border: 1px solid rgba(10, 127, 140, 0.16);
       overflow: hidden;
     }
+
     [data-theme="dark"] .quiz-progress-bar {
       background: rgba(255, 255, 255, 0.09);
       border-color: rgba(255, 255, 255, 0.12);
     }
+
     .quiz-progress-fill {
       height: 100%;
       width: 0%;
@@ -2135,6 +2441,7 @@
       padding-top: 12px;
       border-top: 1px dashed rgba(10, 127, 140, 0.22);
     }
+
     .quiz-nav-head {
       display: flex;
       flex-wrap: wrap;
@@ -2145,6 +2452,7 @@
       font-weight: 700;
       color: var(--ink-secondary);
     }
+
     .quiz-nav-legend {
       display: inline-flex;
       align-items: center;
@@ -2153,11 +2461,13 @@
       font-weight: 600;
       color: var(--ink-muted);
     }
+
     .legend-item {
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
+
     .legend-swatch {
       width: 10px;
       height: 10px;
@@ -2165,8 +2475,16 @@
       background: var(--surface);
       border: 1.5px solid var(--border-strong);
     }
-    .legend-swatch.is-ok { background: var(--emerald); border-color: var(--emerald); }
-    .legend-swatch.is-err { background: var(--rose); border-color: var(--rose); }
+
+    .legend-swatch.is-ok {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .legend-swatch.is-err {
+      background: var(--rose);
+      border-color: var(--rose);
+    }
 
     .quiz-nav-strip {
       display: flex;
@@ -2174,6 +2492,7 @@
       align-items: center;
       gap: 8px;
     }
+
     .q-dot {
       width: 38px;
       height: 38px;
@@ -2191,6 +2510,7 @@
       box-shadow: var(--shadow-sm);
       transition: all var(--dur-fast) var(--ease-out);
     }
+
     .q-dot:hover {
       border-color: var(--primary);
       background: var(--primary);
@@ -2198,12 +2518,14 @@
       transform: translateY(-2px);
       box-shadow: 0 5px 12px rgba(10, 127, 140, 0.25);
     }
+
     .q-dot.is-correct {
       background: var(--emerald);
       border-color: var(--emerald);
       color: #ffffff;
       box-shadow: 0 4px 10px rgba(21, 128, 86, 0.26);
     }
+
     .q-dot.is-wrong {
       background: var(--rose);
       border-color: var(--rose);
@@ -2212,10 +2534,23 @@
     }
 
     @media (max-width: 640px) {
-      .quiz-topbar { padding: 15px 14px; }
-      .quiz-metrics { grid-template-columns: 1fr; }
-      .quiz-metric { padding: 10px 12px; }
-      .q-dot { width: 35px; height: 35px; font-size: 0.82rem; }
+      .quiz-topbar {
+        padding: 15px 14px;
+      }
+
+      .quiz-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-metric {
+        padding: 10px 12px;
+      }
+
+      .q-dot {
+        width: 35px;
+        height: 35px;
+        font-size: 0.82rem;
+      }
     }
 
     .quiz-exam-banner {
@@ -2230,11 +2565,13 @@
       color: #ffffff;
       box-shadow: 0 10px 26px rgba(7, 79, 102, 0.20);
     }
+
     .quiz-exam-banner-left {
       display: flex;
       align-items: center;
       gap: 14px;
     }
+
     .quiz-exam-icon {
       width: 46px;
       height: 46px;
@@ -2247,6 +2584,7 @@
       justify-content: center;
       flex-shrink: 0;
     }
+
     .quiz-exam-kicker {
       display: inline-block;
       font-size: 0.72rem;
@@ -2256,6 +2594,7 @@
       color: #baf7e8;
       margin-bottom: 2px;
     }
+
     .quiz-exam-title {
       margin: 0;
       font-size: clamp(1.18rem, 1.05rem + 0.55vw, 1.48rem);
@@ -2264,6 +2603,7 @@
       letter-spacing: -0.02em;
       color: #ffffff;
     }
+
     .quiz-exam-sub {
       margin: 3px 0 0;
       font-size: 0.88rem;
@@ -2286,13 +2626,16 @@
       gap: 16px;
       transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
     }
+
     .quiz-card:hover {
       box-shadow: var(--shadow-md);
     }
+
     .quiz-card.is-correct {
       border-top-color: var(--emerald);
       border-left: 5px solid var(--emerald);
     }
+
     .quiz-card.is-wrong {
       border-top-color: var(--rose);
       border-left: 5px solid var(--rose);
@@ -2328,11 +2671,13 @@
       letter-spacing: 0.03em;
       box-shadow: 0 4px 12px rgba(10, 127, 140, 0.22);
     }
+
     .quiz-card.is-correct .quiz-q-num {
       background: var(--emerald);
       color: #ffffff;
       box-shadow: 0 4px 12px rgba(21, 128, 86, 0.24);
     }
+
     .quiz-card.is-wrong .quiz-q-num {
       background: var(--rose);
       color: #ffffff;
@@ -2352,11 +2697,13 @@
       border-radius: 13px;
       padding: 15px 18px;
     }
+
     .quiz-card.is-correct .quiz-q-box {
       background: var(--emerald-soft);
       border-color: rgba(21, 128, 86, 0.24);
       border-left-color: var(--emerald);
     }
+
     .quiz-card.is-wrong .quiz-q-box {
       background: var(--rose-soft);
       border-color: rgba(200, 35, 51, 0.24);
@@ -2394,12 +2741,16 @@
       line-height: 1.45;
       transition: all var(--dur-fast) var(--ease-out);
     }
+
     .option-btn:hover:not(:disabled) {
       border-color: var(--primary);
       background: var(--primary-soft);
       transform: translateY(-1px);
     }
-    .option-btn:disabled { cursor: default; }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
 
     .option-letter {
       width: 28px;
@@ -2424,6 +2775,7 @@
       color: var(--on-emerald-soft);
       font-weight: 600;
     }
+
     .option-btn.opt-correct .option-letter {
       background: var(--emerald);
       border-color: var(--emerald);
@@ -2435,6 +2787,7 @@
       border-color: var(--rose);
       color: var(--on-rose-soft);
     }
+
     .option-btn.opt-wrong .option-letter {
       background: var(--rose);
       border-color: var(--rose);
@@ -2448,10 +2801,12 @@
       display: grid;
       gap: 3px;
     }
+
     .quiz-feedback.is-ok {
       background: var(--emerald-soft);
       color: var(--on-emerald-soft);
     }
+
     .quiz-feedback.is-wrong {
       background: var(--rose-soft);
       color: var(--on-rose-soft);
@@ -2467,8 +2822,14 @@
       display: grid;
       gap: 16px;
     }
-    .result-panel[data-status="ok"] { border-left-color: var(--emerald); }
-    .result-panel[data-status="alert"] { border-left-color: var(--rose); }
+
+    .result-panel[data-status="ok"] {
+      border-left-color: var(--emerald);
+    }
+
+    .result-panel[data-status="alert"] {
+      border-left-color: var(--rose);
+    }
 
     .meter-track {
       position: relative;
@@ -2478,6 +2839,7 @@
       border: 1px solid var(--border);
       overflow: hidden;
     }
+
     .meter-target-band {
       position: absolute;
       left: 50%;
@@ -2487,6 +2849,7 @@
       background: var(--emerald-soft);
       border-left: 2px dashed var(--emerald);
     }
+
     .meter-fill {
       position: relative;
       height: 100%;
@@ -2494,8 +2857,14 @@
       background: var(--primary);
       transition: width var(--dur-slow) var(--ease-out);
     }
-    .meter-fill.is-ok { background: linear-gradient(90deg, var(--emerald), #34d399); }
-    .meter-fill.is-alert { background: linear-gradient(90deg, var(--rose), #fb7185); }
+
+    .meter-fill.is-ok {
+      background: linear-gradient(90deg, var(--emerald), #34d399);
+    }
+
+    .meter-fill.is-alert {
+      background: linear-gradient(90deg, var(--rose), #fb7185);
+    }
 
     .meter-legend {
       display: flex;
@@ -2526,7 +2895,10 @@
       color: var(--ink-muted);
       font-size: 0.85rem;
     }
-    .site-footer strong { color: var(--ink); }
+
+    .site-footer strong {
+      color: var(--ink);
+    }
 
     .back-to-top {
       position: fixed;
@@ -2549,14 +2921,16 @@
       transform: translateY(12px);
       pointer-events: none;
       transition: opacity var(--dur-mid) var(--ease-out),
-                  transform var(--dur-mid) var(--ease-out),
-                  background-color var(--dur-fast) var(--ease-out);
+        transform var(--dur-mid) var(--ease-out),
+        background-color var(--dur-fast) var(--ease-out);
     }
+
     .back-to-top.is-visible {
       opacity: 1;
       transform: translateY(0);
       pointer-events: auto;
     }
+
     .back-to-top:hover {
       background: var(--primary);
       border-color: var(--primary);
@@ -2568,8 +2942,9 @@
       opacity: 0;
       transform: translateY(12px);
       transition: opacity var(--dur-slow) var(--ease-out),
-                  transform var(--dur-slow) var(--ease-out);
+        transform var(--dur-slow) var(--ease-out);
     }
+
     .reveal-item.is-visible {
       opacity: 1;
       transform: translateY(0);
@@ -2579,58 +2954,132 @@
        RESPONSIVE BREAKPOINTS
        ===================================================================== */
     @media (max-width: 960px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .topbar-nav { display: none; }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .topbar-nav {
+        display: none;
+      }
     }
 
     @media (max-width: 640px) {
-      .page-grid { padding: 12px; gap: 18px; }
+      .page-grid {
+        padding: 12px;
+        gap: 18px;
+      }
+
       .hero {
         border-radius: 20px;
         padding: 22px 18px;
         gap: 20px;
       }
-      .hero .chip { white-space: normal; }
+
+      .hero .chip {
+        white-space: normal;
+      }
+
       .quick-nav {
         display: grid;
         grid-template-columns: 1fr;
       }
-      .nav-pill { width: 100%; }
-      .kpi-grid { gap: 10px; }
-      .status-card { padding: 13px 14px; border-radius: 14px; }
-      .section-surface { padding: 16px 14px; border-radius: 20px; gap: 18px; }
-      .card, .quiz-card { padding: 16px; }
-      .bit-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .mini-progress-pill { display: none; }
-      .search-box { max-width: 100%; }
-      .osi-name small { display: block; margin-left: 0; font-size: 0.76rem; }
-      .back-to-top { right: 14px; bottom: 16px; }
+
+      .nav-pill {
+        width: 100%;
+      }
+
+      .kpi-grid {
+        gap: 10px;
+      }
+
+      .status-card {
+        padding: 13px 14px;
+        border-radius: 14px;
+      }
+
+      .section-surface {
+        padding: 16px 14px;
+        border-radius: 20px;
+        gap: 18px;
+      }
+
+      .card,
+      .quiz-card {
+        padding: 16px;
+      }
+
+      .bit-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .mini-progress-pill {
+        display: none;
+      }
+
+      .search-box {
+        max-width: 100%;
+      }
+
+      .osi-name small {
+        display: block;
+        margin-left: 0;
+        font-size: 0.76rem;
+      }
+
+      .back-to-top {
+        right: 14px;
+        bottom: 16px;
+      }
     }
 
     @media (max-width: 768px) {
-      html { scroll-behavior: auto; }
+      html {
+        scroll-behavior: auto;
+      }
+
       .reveal-item {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
       }
-      .card:hover, .status-card:hover, .option-btn:hover { transform: none; }
-      .option-btn, .btn, .nav-pill, .filter-btn, .mark-btn, .osi-row, .q-dot {
+
+      .card:hover,
+      .status-card:hover,
+      .option-btn:hover {
+        transform: none;
+      }
+
+      .option-btn,
+      .btn,
+      .nav-pill,
+      .filter-btn,
+      .mark-btn,
+      .osi-row,
+      .q-dot {
         touch-action: manipulation;
       }
     }
 
     @media (max-width: 360px) {
-      .kpi-grid { grid-template-columns: 1fr; }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .reveal-item { opacity: 1; transform: none; }
+
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
     }
 
     /* =====================================================================
@@ -2658,6 +3107,7 @@
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
+
     body.exam-in-progress .topbar-exam-pill {
       display: inline-flex;
     }
@@ -2668,6 +3118,7 @@
       color: #ffffff;
       box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28);
     }
+
     .nav-pill.is-exam:hover {
       background: linear-gradient(135deg, #fbbf24, #f97316);
     }
@@ -2684,6 +3135,7 @@
       display: grid;
       gap: 20px;
     }
+
     [data-theme="dark"] .exam-start-card {
       background: linear-gradient(135deg, #102436 0%, #15213a 55%, #232232 100%);
       border-color: rgba(34, 193, 214, 0.30);
@@ -2694,6 +3146,7 @@
       grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 10px;
     }
+
     .exam-rule-tile {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -2704,6 +3157,7 @@
       gap: 10px;
       box-shadow: var(--shadow-sm);
     }
+
     .exam-rule-icon {
       width: 36px;
       height: 36px;
@@ -2715,12 +3169,14 @@
       justify-content: center;
       flex-shrink: 0;
     }
+
     .exam-rule-tile strong {
       display: block;
       font-size: 0.86rem;
       color: var(--ink);
       line-height: 1.25;
     }
+
     .exam-rule-tile span {
       display: block;
       font-size: 0.76rem;
@@ -2766,11 +3222,13 @@
       align-items: center;
       gap: 10px;
     }
+
     .exam-student-name {
       font-weight: 800;
       font-size: 1.02rem;
       color: #ffffff;
     }
+
     .exam-meta-pill {
       padding: 4px 11px;
       border-radius: var(--radius-full);
@@ -2802,20 +3260,30 @@
       color: #d2fff3;
       font-variant-numeric: tabular-nums;
     }
+
     .exam-timer-box.is-warn {
       background: rgba(245, 158, 11, 0.28);
       border-color: #fcd34d;
       color: #fef08a;
     }
+
     .exam-timer-box.is-danger {
       background: rgba(220, 38, 38, 0.38);
       border-color: #fca5a5;
       color: #ffe4e6;
       animation: examPulse 1s ease-in-out infinite;
     }
+
     @keyframes examPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.03);
+      }
     }
 
     .btn-submit-exam {
@@ -2824,6 +3292,7 @@
       border: 0;
       box-shadow: 0 6px 16px rgba(234, 88, 12, 0.35);
     }
+
     .btn-submit-exam:hover:not(:disabled) {
       filter: brightness(1.08);
       transform: translateY(-1px);
@@ -2841,6 +3310,7 @@
       justify-content: space-between;
       gap: 12px;
     }
+
     [data-theme="dark"] .exam-confirm-banner {
       background: rgba(234, 88, 12, 0.18);
       border-color: #fb923c;
@@ -2855,11 +3325,13 @@
       display: grid;
       gap: 10px;
     }
+
     .exam-nav-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
       gap: 6px;
     }
+
     .exam-q-dot {
       height: 34px;
       border-radius: 9px;
@@ -2875,10 +3347,12 @@
       justify-content: center;
       transition: all var(--dur-fast) var(--ease-out);
     }
+
     .exam-q-dot:hover {
       border-color: var(--primary);
       color: var(--primary);
     }
+
     .exam-q-dot.is-answered {
       background: var(--primary);
       border-color: var(--primary);
@@ -2892,6 +3366,7 @@
       font-weight: 700;
       box-shadow: 0 0 0 2px rgba(10, 127, 140, 0.18);
     }
+
     .option-btn.opt-selected .option-letter {
       background: var(--primary);
       border-color: var(--primary);
@@ -2909,8 +3384,14 @@
       display: grid;
       gap: 20px;
     }
-    .exam-result-card[data-status="ok"] { border-top-color: var(--emerald); }
-    .exam-result-card[data-status="alert"] { border-top-color: var(--rose); }
+
+    .exam-result-card[data-status="ok"] {
+      border-top-color: var(--emerald);
+    }
+
+    .exam-result-card[data-status="alert"] {
+      border-top-color: var(--rose);
+    }
 
     .exam-result-hero {
       display: flex;
@@ -2921,6 +3402,7 @@
       padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
+
     .exam-score-big {
       display: inline-flex;
       align-items: baseline;
@@ -2934,14 +3416,17 @@
       font-size: clamp(1.9rem, 1.4rem + 1.5vw, 2.7rem);
       line-height: 1;
     }
+
     .exam-result-card[data-status="ok"] .exam-score-big {
       background: var(--emerald-soft);
       color: var(--on-emerald-soft);
     }
+
     .exam-result-card[data-status="alert"] .exam-score-big {
       background: var(--rose-soft);
       color: var(--on-rose-soft);
     }
+
     .exam-score-big small {
       font-size: 0.45em;
       opacity: 0.75;
@@ -2952,6 +3437,7 @@
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 12px;
     }
+
     .exam-stat-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -2960,6 +3446,7 @@
       display: grid;
       gap: 4px;
     }
+
     .exam-stat-box span {
       font-size: 0.72rem;
       font-weight: 800;
@@ -2967,6 +3454,7 @@
       letter-spacing: 0.04em;
       color: var(--ink-muted);
     }
+
     .exam-stat-box strong {
       font-size: 1.15rem;
       font-weight: 800;
@@ -2987,16 +3475,19 @@
       font-size: 0.9rem;
       font-weight: 600;
     }
+
     .sheets-status-box.is-ok {
       background: var(--emerald-soft);
       border-color: rgba(21, 128, 86, 0.35);
       color: var(--on-emerald-soft);
     }
+
     .sheets-status-box.is-warn {
       background: var(--amber-soft);
       border-color: rgba(194, 120, 3, 0.35);
       color: var(--on-amber-soft);
     }
+
     .sheets-status-box.is-err {
       background: var(--rose-soft);
       border-color: rgba(200, 35, 51, 0.35);
@@ -3020,30 +3511,36 @@
     body.exam-in-progress {
       overscroll-behavior: none;
     }
+
     body.exam-in-progress .brand {
       pointer-events: none;
     }
+
     body.exam-in-progress #exam-active-screen {
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
     }
+
     .exam-meta-pill.is-lock-active {
       background: rgba(16, 185, 129, 0.24);
       border-color: rgba(110, 231, 183, 0.5);
       color: #d1fae5;
     }
+
     .exam-meta-pill.is-violation {
       background: rgba(220, 38, 38, 0.34);
       border-color: rgba(252, 165, 165, 0.65);
       color: #ffe4e6;
     }
+
     .exam-lock-actions {
       width: 100%;
       display: grid;
       gap: 10px;
       margin-top: 4px;
     }
+
     .exam-lock-secondary-btn {
       width: 100%;
       min-height: 44px;
@@ -3051,14 +3548,17 @@
       color: #e2e8f0;
       border: 1px solid rgba(148, 163, 184, 0.35);
     }
+
     .exam-lock-secondary-btn:hover {
       background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
     }
+
     .exam-lock-subnote {
       font-size: 0.82rem !important;
       color: #94a3b8 !important;
     }
+
     .exam-lock-toast {
       position: fixed;
       left: 50%;
@@ -3089,6 +3589,7 @@
       overflow-y: auto;
       padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
     }
+
     .exam-lock-card {
       width: min(520px, 100%);
       background: #102033;
@@ -3103,6 +3604,7 @@
       text-align: center;
       justify-items: center;
     }
+
     .exam-lock-emblem {
       width: 60px;
       height: 60px;
@@ -3114,18 +3616,21 @@
       align-items: center;
       justify-content: center;
     }
+
     .exam-lock-card h3 {
       margin: 0;
       font-size: clamp(1.15rem, 1rem + 0.8vw, 1.35rem);
       font-weight: 800;
       color: #ffffff;
     }
+
     .exam-lock-card p {
       margin: 0;
       font-size: 0.92rem;
       line-height: 1.58;
       color: #cbd5e1;
     }
+
     .exam-lock-counter {
       padding: 6px 14px;
       border-radius: var(--radius-full);
@@ -3150,58 +3655,83 @@
       color: var(--ink-secondary);
       min-height: 32px;
     }
-    .exam-nav-summary::-webkit-details-marker { display: none; }
+
+    .exam-nav-summary::-webkit-details-marker {
+      display: none;
+    }
+
     .exam-nav-panel[open] .exam-nav-summary {
       margin-bottom: 10px;
     }
+
     .exam-nav-panel[open] .details-chevron {
       transform: rotate(90deg);
     }
 
     /* Mobile-optimized Exam & Inputs (Phones <= 640px) */
     @media (max-width: 640px) {
-      .text-input, .search-input, .self-check-input {
+
+      .text-input,
+      .search-input,
+      .self-check-input {
         font-size: 16px;
       }
+
       body.exam-in-progress .topbar-inner {
         padding: 7px 12px;
       }
+
       body.exam-in-progress .brand-sub {
         display: none;
       }
+
       body.exam-in-progress .topbar-exam-pill {
         padding: 5px 10px;
         font-size: 0.74rem;
       }
+
       body.exam-in-progress .page-grid {
         padding: 10px;
       }
+
       .exam-start-card {
         padding: 16px 14px;
         gap: 14px;
       }
+
       .exam-rules-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
       }
+
       .exam-rule-tile {
         padding: 10px;
         gap: 8px;
       }
+
       .exam-rule-icon {
         width: 30px;
         height: 30px;
         border-radius: 8px;
       }
-      .exam-rule-tile strong { font-size: 0.78rem; }
-      .exam-rule-tile span { font-size: 0.7rem; }
+
+      .exam-rule-tile strong {
+        font-size: 0.78rem;
+      }
+
+      .exam-rule-tile span {
+        font-size: 0.7rem;
+      }
+
       .exam-form-box {
         padding: 14px;
       }
+
       .exam-form-box .field-group {
         max-width: 100% !important;
         flex: 1 1 100%;
       }
+
       .exam-form-box .btn-submit-exam {
         width: 100%;
         min-height: 48px;
@@ -3213,86 +3743,108 @@
         gap: 8px;
         border-radius: 14px;
       }
+
       .exam-sticky-top {
         gap: 8px;
       }
+
       .exam-student-meta {
         gap: 5px;
         width: 100%;
       }
+
       .exam-student-name {
         font-size: 0.88rem;
       }
+
       #exam-active-code {
         display: none;
       }
+
       .exam-meta-pill {
         padding: 3px 8px;
         font-size: 0.7rem;
       }
+
       .exam-controls-right {
         width: 100%;
         justify-content: space-between;
         gap: 8px;
       }
+
       .exam-timer-box {
         padding: 6px 12px;
         font-size: 1.05rem;
         border-radius: 10px;
       }
+
       .exam-controls-right .btn-submit-exam {
         min-height: 40px;
         padding: 6px 16px;
         font-size: 0.86rem;
         flex: 1;
       }
+
       .exam-nav-panel {
         padding: 10px 12px;
       }
+
       .exam-nav-grid {
         grid-template-columns: repeat(8, minmax(0, 1fr));
         gap: 5px;
       }
+
       .exam-q-dot {
         height: 32px;
         font-size: 0.74rem;
         touch-action: manipulation;
       }
+
       .exam-confirm-banner {
         padding: 12px 14px;
         font-size: 0.88rem;
       }
-      .exam-confirm-banner > div:last-child {
+
+      .exam-confirm-banner>div:last-child {
         width: 100%;
       }
+
       .exam-confirm-banner .btn {
         flex: 1;
       }
+
       .exam-result-card {
         padding: 18px 14px;
       }
+
       .exam-result-hero {
         flex-direction: column;
         align-items: flex-start;
       }
+
       .exam-score-big {
         width: 100%;
         justify-content: center;
       }
+
       .exam-result-stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
       }
+
       .exam-stat-box {
         padding: 10px 12px;
       }
+
       .exam-stat-box strong {
         font-size: 1rem;
       }
+
       .exam-result-card .result-actions {
         display: grid;
         grid-template-columns: 1fr;
       }
+
       .exam-result-card .result-actions .btn {
         width: 100%;
       }
@@ -3304,9 +3856,11 @@
       gap: 18px;
       align-items: start;
     }
+
     #exam-question-list .quiz-card {
       scroll-margin-top: 175px;
     }
+
     .exam-sidebar-actions {
       display: flex;
       flex-wrap: wrap;
@@ -3315,6 +3869,7 @@
       padding-top: 12px;
       border-top: 1px dashed var(--border);
     }
+
     .exam-sidebar-actions .btn {
       flex: 1 1 120px;
       min-height: 38px;
@@ -3326,6 +3881,7 @@
       .exam-rules-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
+
       .exam-result-stats {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
@@ -3335,16 +3891,19 @@
       body.exam-in-progress .page-grid {
         max-width: 1280px;
       }
+
       .exam-workspace {
         grid-template-columns: minmax(0, 1fr) 296px;
         gap: 22px;
       }
+
       .exam-main-col {
         order: 1;
         min-width: 0;
         display: grid;
         gap: 18px;
       }
+
       .exam-side-col {
         order: 2;
         position: sticky;
@@ -3352,29 +3911,39 @@
         max-height: calc(100vh - 196px);
         overflow-y: auto;
       }
+
       .exam-side-col .exam-nav-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 6px;
       }
+
       .exam-side-col .exam-q-dot {
         height: 36px;
         font-size: 0.82rem;
       }
+
       .exam-side-col .exam-sidebar-actions {
         display: grid;
         grid-template-columns: 1fr;
       }
+
       .exam-side-col .exam-sidebar-actions .btn {
         width: 100%;
       }
     }
 
     @media (max-width: 360px) {
-      .exam-rules-grid { grid-template-columns: 1fr; }
-      .exam-nav-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .exam-rules-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .exam-nav-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
     }
   </style>
 </head>
+
 <body>
   <!-- READING PROGRESS BAR -->
   <div class="scroll-progress-track" aria-hidden="true">
@@ -3386,7 +3955,13 @@
     <div class="topbar-inner">
       <a href="#top" class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M10.7 7.2L6.3 16.8M13.3 7.2l4.4 9.6M7.5 19h9"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="5" r="2.5" />
+            <circle cx="5" cy="19" r="2.5" />
+            <circle cx="19" cy="19" r="2.5" />
+            <path d="M10.7 7.2L6.3 16.8M13.3 7.2l4.4 9.6M7.5 19h9" />
+          </svg>
         </span>
         <span>
           Mạng Máy Tính
@@ -3407,9 +3982,18 @@
           <span class="mini-progress-dot" aria-hidden="true"></span>
           <span id="topbar-lessons-count">0/6 bài</span>
         </span>
-        <button type="button" class="theme-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Chuyển chế độ Sáng hoặc Tối" title="Chuyển chế độ Sáng / Tối">
-          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <button type="button" class="theme-btn" id="theme-toggle" onclick="toggleTheme()"
+          aria-label="Chuyển chế độ Sáng hoặc Tối" title="Chuyển chế độ Sáng / Tối">
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
         </button>
       </div>
     </div>
@@ -3422,27 +4006,27 @@
       <div class="hero-bg-art" aria-hidden="true">
         <svg viewBox="0 0 600 320" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g stroke="#99f6e4" stroke-width="1.2" opacity="0.55">
-            <line x1="90" y1="60" x2="240" y2="95"/>
-            <line x1="240" y1="95" x2="380" y2="48"/>
-            <line x1="240" y1="95" x2="310" y2="195"/>
-            <line x1="380" y1="48" x2="520" y2="110"/>
-            <line x1="310" y1="195" x2="465" y2="215"/>
-            <line x1="520" y1="110" x2="465" y2="215"/>
-            <line x1="380" y1="48" x2="465" y2="215"/>
-            <line x1="150" y1="220" x2="310" y2="195"/>
-            <line x1="90" y1="60" x2="150" y2="220"/>
+            <line x1="90" y1="60" x2="240" y2="95" />
+            <line x1="240" y1="95" x2="380" y2="48" />
+            <line x1="240" y1="95" x2="310" y2="195" />
+            <line x1="380" y1="48" x2="520" y2="110" />
+            <line x1="310" y1="195" x2="465" y2="215" />
+            <line x1="520" y1="110" x2="465" y2="215" />
+            <line x1="380" y1="48" x2="465" y2="215" />
+            <line x1="150" y1="220" x2="310" y2="195" />
+            <line x1="90" y1="60" x2="150" y2="220" />
           </g>
           <g fill="#d2fff3">
-            <circle cx="90" cy="60" r="5"/>
-            <circle cx="240" cy="95" r="7"/>
-            <circle cx="380" cy="48" r="6"/>
-            <circle cx="520" cy="110" r="8"/>
-            <circle cx="310" cy="195" r="6"/>
-            <circle cx="465" cy="215" r="7"/>
-            <circle cx="150" cy="220" r="4.5"/>
+            <circle cx="90" cy="60" r="5" />
+            <circle cx="240" cy="95" r="7" />
+            <circle cx="380" cy="48" r="6" />
+            <circle cx="520" cy="110" r="8" />
+            <circle cx="310" cy="195" r="6" />
+            <circle cx="465" cy="215" r="7" />
+            <circle cx="150" cy="220" r="4.5" />
           </g>
-          <circle cx="520" cy="110" r="24" stroke="#99f6e4" stroke-opacity="0.35" stroke-dasharray="4 4"/>
-          <circle cx="240" cy="95" r="19" stroke="#99f6e4" stroke-opacity="0.35"/>
+          <circle cx="520" cy="110" r="24" stroke="#99f6e4" stroke-opacity="0.35" stroke-dasharray="4 4" />
+          <circle cx="240" cy="95" r="19" stroke="#99f6e4" stroke-opacity="0.35" />
         </svg>
       </div>
 
@@ -3457,24 +4041,40 @@
         </h1>
 
         <p class="lede">
-          Hệ thống hóa kiến thức trọng tâm 6 bài học từ giáo trình kèm sơ đồ tương tác, thực hành chia mạng con Subnetting với phép AND nhị phân và luyện đề trắc nghiệm 10 câu ngẫu nhiên mỗi lượt.
+          Hệ thống hóa kiến thức trọng tâm 6 bài học từ giáo trình kèm sơ đồ tương tác, thực hành chia mạng con
+          Subnetting với phép AND nhị phân và luyện đề trắc nghiệm 10 câu ngẫu nhiên mỗi lượt.
         </p>
 
         <nav class="quick-nav" aria-label="Điều hướng nhanh các phần ôn tập">
           <a href="#ly-thuyet" class="nav-pill is-primary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            </svg>
             Bắt đầu ôn Lý thuyết
           </a>
           <a href="#bai-tap" class="nav-pill">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
             Bài tập Subnetting
           </a>
           <a href="#trac-nghiem" class="nav-pill">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
             Luyện đề Trắc nghiệm
           </a>
           <a href="#kiem-tra" class="nav-pill is-exam">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
             Kiểm tra 40 câu (45 phút)
           </a>
         </nav>
@@ -3486,11 +4086,17 @@
           <div class="kpi-head">
             <span class="kpi-label">Bài học đã ôn</span>
             <span class="kpi-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
             </span>
           </div>
           <span class="kpi-value" id="kpi-lessons">0 / 6</span>
-          <div class="kpi-bar" aria-hidden="true"><div class="kpi-bar-fill" id="kpi-lessons-bar"></div></div>
+          <div class="kpi-bar" aria-hidden="true">
+            <div class="kpi-bar-fill" id="kpi-lessons-bar"></div>
+          </div>
           <p class="kpi-caption" id="kpi-lessons-cap">Đánh dấu từng bài sau khi đọc</p>
         </div>
 
@@ -3498,7 +4104,11 @@
           <div class="kpi-head">
             <span class="kpi-label">Bài tập giải chi tiết</span>
             <span class="kpi-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="11" x="3" y="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
             </span>
           </div>
           <span class="kpi-value" id="kpi-lock-val">Đang khóa</span>
@@ -3509,11 +4119,17 @@
           <div class="kpi-head">
             <span class="kpi-label">Độ phủ ngân hàng</span>
             <span class="kpi-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
             </span>
           </div>
           <span class="kpi-value" id="kpi-coverage">0 / 75</span>
-          <div class="kpi-bar" aria-hidden="true"><div class="kpi-bar-fill" id="kpi-coverage-bar"></div></div>
+          <div class="kpi-bar" aria-hidden="true">
+            <div class="kpi-bar-fill" id="kpi-coverage-bar"></div>
+          </div>
           <p class="kpi-caption" id="kpi-coverage-cap">Mỗi lượt chọn 10 câu ngẫu nhiên</p>
         </div>
 
@@ -3521,7 +4137,15 @@
           <div class="kpi-head">
             <span class="kpi-label">Điểm cao nhất</span>
             <span class="kpi-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16" />
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+              </svg>
             </span>
           </div>
           <span class="kpi-value" id="kpi-best-score">—</span>
@@ -3537,25 +4161,35 @@
           <span class="chip" data-status="info">Phần 1 · Giáo trình 6 bài học</span>
           <h2 class="section-title">Tóm tắt lý thuyết trọng tâm</h2>
           <p class="section-desc">
-            Nội dung cốt lõi được chắt lọc theo 6 chương của giáo trình Mạng Máy Tính, kèm sơ đồ trực quan tương tác và công cụ tra cứu nhanh.
+            Nội dung cốt lõi được chắt lọc theo 6 chương của giáo trình Mạng Máy Tính, kèm sơ đồ trực quan tương tác và
+            công cụ tra cứu nhanh.
           </p>
         </div>
       </div>
 
       <div class="theory-controls">
         <div class="filter-row" role="group" aria-label="Lọc bài học theo nhóm chủ đề">
-          <button type="button" class="filter-btn" aria-pressed="true" onclick="filterLessons('all', this)">Tất cả (6 bài)</button>
-          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterLessons('foundation', this)">Nền tảng &amp; Hạ tầng (1–3)</button>
-          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterLessons('protocol', this)">TCP/IP, OS &amp; Internet (4–6)</button>
+          <button type="button" class="filter-btn" aria-pressed="true" onclick="filterLessons('all', this)">Tất cả (6
+            bài)</button>
+          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterLessons('foundation', this)">Nền
+            tảng &amp; Hạ tầng (1–3)</button>
+          <button type="button" class="filter-btn" aria-pressed="false"
+            onclick="filterLessons('protocol', this)">TCP/IP, OS &amp; Internet (4–6)</button>
         </div>
         <div class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="search" id="theory-search" class="search-input" placeholder="Tìm nhanh: OSI, RJ45, DHCP, IPv4..." oninput="applyTheoryFilters()" aria-label="Tìm kiếm từ khóa trong lý thuyết">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="search" id="theory-search" class="search-input" placeholder="Tìm nhanh: OSI, RJ45, DHCP, IPv4..."
+            oninput="applyTheoryFilters()" aria-label="Tìm kiếm từ khóa trong lý thuyết">
         </div>
       </div>
 
       <div id="theory-empty" class="empty-search hidden">
-        Không tìm thấy bài học nào khớp với từ khóa. Hãy thử từ khóa khác như <span class="mono">OSI</span>, <span class="mono">UTP</span>, <span class="mono">IPv4</span> hoặc <span class="mono">ping</span>.
+        Không tìm thấy bài học nào khớp với từ khóa. Hãy thử từ khóa khác như <span class="mono">OSI</span>, <span
+          class="mono">UTP</span>, <span class="mono">IPv4</span> hoặc <span class="mono">ping</span>.
       </div>
 
       <div class="theory-grid" id="theory-grid">
@@ -3571,10 +4205,16 @@
             </div>
           </div>
           <ul class="card-list">
-            <li><strong>Định nghĩa:</strong> Tập hợp các máy tính độc lập kết nối qua đường truyền vật lý (hữu tuyến hoặc vô tuyến) và tuân theo các quy ước truyền thông (giao thức).</li>
-            <li><strong>Phân loại theo địa lý:</strong> <span class="mono">LAN</span> (tòa nhà/xí nghiệp, vài km) · <span class="mono">MAN</span> (đô thị, ≤ 100 km) · <span class="mono">WAN</span> (vượt quốc gia/lục địa) · <span class="mono">GAN</span> (toàn cầu).</li>
-            <li><strong>Kỹ thuật chuyển mạch:</strong> Chuyển mạch kênh (kênh cố định), chuyển mạch thông báo (lưu và chuyển tiếp), chuyển mạch gói (chia thành packet, hiệu quả cao).</li>
-            <li><strong>Đóng gói dữ liệu (Encapsulation):</strong> Tại máy gửi, dữ liệu đi qua 7 tầng từ trên xuống và được gắn header/trailer (trừ tầng Physical): <span class="mono">Data → Segment → Packet → Frame → Bit</span>.</li>
+            <li><strong>Định nghĩa:</strong> Tập hợp các máy tính độc lập kết nối qua đường truyền vật lý (hữu tuyến
+              hoặc vô tuyến) và tuân theo các quy ước truyền thông (giao thức).</li>
+            <li><strong>Phân loại theo địa lý:</strong> <span class="mono">LAN</span> (tòa nhà/xí nghiệp, vài km) ·
+              <span class="mono">MAN</span> (đô thị, ≤ 100 km) · <span class="mono">WAN</span> (vượt quốc gia/lục địa) ·
+              <span class="mono">GAN</span> (toàn cầu).</li>
+            <li><strong>Kỹ thuật chuyển mạch:</strong> Chuyển mạch kênh (kênh cố định), chuyển mạch thông báo (lưu và
+              chuyển tiếp), chuyển mạch gói (chia thành packet, hiệu quả cao).</li>
+            <li><strong>Đóng gói dữ liệu (Encapsulation):</strong> Tại máy gửi, dữ liệu đi qua 7 tầng từ trên xuống và
+              được gắn header/trailer (trừ tầng Physical): <span class="mono">Data → Segment → Packet → Frame →
+                Bit</span>.</li>
           </ul>
 
           <!-- Interactive 7-Layer OSI Stack -->
@@ -3589,14 +4229,18 @@
 
           <div class="mnemonic-box">
             <strong>Mẹo nhớ nhanh 7 tầng OSI (từ 7 → 1):</strong>
-            <em>"<strong>A</strong>nh <strong>P</strong>hải <strong>S</strong>ống <strong>T</strong>hật <strong>N</strong>ên <strong>Đ</strong>ừng <strong>P</strong>há"</em>
+            <em>"<strong>A</strong>nh <strong>P</strong>hải <strong>S</strong>ống <strong>T</strong>hật
+              <strong>N</strong>ên <strong>Đ</strong>ừng <strong>P</strong>há"</em>
             (<span class="mono">A-P-S-T-N-D-P</span>).
           </div>
 
           <details class="details-box">
             <summary class="details-summary">
               <span>Bảng đối chiếu nhanh Mô hình OSI (7 tầng) ↔ TCP/IP (4 tầng)</span>
-              <svg class="details-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              <svg class="details-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
             </summary>
             <div class="details-body">
               <div class="table-wrap">
@@ -3654,10 +4298,17 @@
             </div>
           </div>
           <ul class="card-list">
-            <li><strong>Giới hạn độ dài cáp:</strong> Cáp xoắn đôi <span class="mono">UTP</span> tối đa <strong>100 m</strong> (đầu nối <span class="mono">RJ45</span>, phổ biến Cat 5/5e, Cat 6 hỗ trợ tới <strong>10 Gbps</strong>). Cáp đồng trục mỏng <strong>185 m</strong>, đồng trục dày <strong>500 m</strong> (đầu nối BNC).</li>
-            <li><strong>Cáp quang (Fiber-optic):</strong> Truyền bằng <strong>tín hiệu ánh sáng</strong>, băng thông lớn, miễn nhiễm nhiễu điện từ.</li>
-            <li><strong>Cáp thẳng vs Cáp chéo:</strong> Cáp thẳng (Straight-through) nối thiết bị khác loại (PC ↔ Switch/Hub). Cáp chéo (Crossover) nối trực tiếp 2 thiết bị cùng loại (PC ↔ PC, Switch ↔ Switch — đổi chân 1↔3 và 2↔6).</li>
-            <li><strong>6 bước bấm cáp:</strong> Cắt vỏ cáp → Sắp xếp cáp → Cắt cáp → Đưa vào đầu RJ45 → Bấm cáp → Kiểm tra cáp.</li>
+            <li><strong>Giới hạn độ dài cáp:</strong> Cáp xoắn đôi <span class="mono">UTP</span> tối đa <strong>100
+                m</strong> (đầu nối <span class="mono">RJ45</span>, phổ biến Cat 5/5e, Cat 6 hỗ trợ tới <strong>10
+                Gbps</strong>). Cáp đồng trục mỏng <strong>185 m</strong>, đồng trục dày <strong>500 m</strong> (đầu nối
+              BNC).</li>
+            <li><strong>Cáp quang (Fiber-optic):</strong> Truyền bằng <strong>tín hiệu ánh sáng</strong>, băng thông
+              lớn, miễn nhiễm nhiễu điện từ.</li>
+            <li><strong>Cáp thẳng vs Cáp chéo:</strong> Cáp thẳng (Straight-through) nối thiết bị khác loại (PC ↔
+              Switch/Hub). Cáp chéo (Crossover) nối trực tiếp 2 thiết bị cùng loại (PC ↔ PC, Switch ↔ Switch — đổi chân
+              1↔3 và 2↔6).</li>
+            <li><strong>6 bước bấm cáp:</strong> Cắt vỏ cáp → Sắp xếp cáp → Cắt cáp → Đưa vào đầu RJ45 → Bấm cáp → Kiểm
+              tra cáp.</li>
           </ul>
 
           <!-- Interactive T568A/B Pinout Switcher -->
@@ -3665,8 +4316,10 @@
             <div class="visual-box-header">
               <p class="visual-box-title">Bảng màu dây RJ45 tương tác</p>
               <div class="segmented" role="group" aria-label="Chọn chuẩn màu dây">
-                <button type="button" class="seg-btn" id="btn-t568a" aria-pressed="true" onclick="setCableStd('T568A')">Chuẩn T568A</button>
-                <button type="button" class="seg-btn" id="btn-t568b" aria-pressed="false" onclick="setCableStd('T568B')">Chuẩn T568B</button>
+                <button type="button" class="seg-btn" id="btn-t568a" aria-pressed="true"
+                  onclick="setCableStd('T568A')">Chuẩn T568A</button>
+                <button type="button" class="seg-btn" id="btn-t568b" aria-pressed="false"
+                  onclick="setCableStd('T568B')">Chuẩn T568B</button>
               </div>
             </div>
             <div class="rj45-plug" id="rj45-plug" aria-hidden="true"></div>
@@ -3676,7 +4329,10 @@
           <details class="details-box">
             <summary class="details-summary">
               <span>Bảng phân tầng các thiết bị mạng (NIC, Modem, Hub, Switch, Router)</span>
-              <svg class="details-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              <svg class="details-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
             </summary>
             <div class="details-body">
               <div class="table-wrap">
@@ -3739,11 +4395,18 @@
             </div>
           </div>
           <ul class="card-list">
-            <li><strong>Thành phần mạng LAN:</strong> Máy chủ (Server), thiết bị ngoại vi, máy trạm (Workstation), đường truyền, card giao tiếp (NIC) và thiết bị kết nối.</li>
-            <li><strong>Mô hình Peer-to-Peer (Ngang hàng):</strong> Các trạm vừa đóng vai trò máy phục vụ (server) vừa làm máy khách (client); phù hợp quy mô nhỏ (≤ 10 nút).</li>
-            <li><strong>Mô hình Client–Server:</strong> Quản lý tập trung tài nguyên tại máy chủ chuyên dụng (Web, File, Print server).</li>
-            <li><strong>Kiến trúc Hình sao (Star):</strong> Tất cả nút nối về thiết bị trung tâm (Switch/Hub). <em>Ưu điểm:</em> Dễ kiểm soát và quản lý tập trung. <em>Nhược điểm:</em> Cần nhiều cáp kết nối tới nút trung tâm.</li>
-            <li><strong>Kiến trúc Hình tuyến (Bus):</strong> Các trạm dùng chung một đường truyền vật lý. <em>Ưu điểm:</em> Cần ít cáp hơn hẳn, tiết kiệm chi phí. <em>Nhược điểm:</em> Đứt cáp trục chính làm gián đoạn toàn mạng.</li>
+            <li><strong>Thành phần mạng LAN:</strong> Máy chủ (Server), thiết bị ngoại vi, máy trạm (Workstation), đường
+              truyền, card giao tiếp (NIC) và thiết bị kết nối.</li>
+            <li><strong>Mô hình Peer-to-Peer (Ngang hàng):</strong> Các trạm vừa đóng vai trò máy phục vụ (server) vừa
+              làm máy khách (client); phù hợp quy mô nhỏ (≤ 10 nút).</li>
+            <li><strong>Mô hình Client–Server:</strong> Quản lý tập trung tài nguyên tại máy chủ chuyên dụng (Web, File,
+              Print server).</li>
+            <li><strong>Kiến trúc Hình sao (Star):</strong> Tất cả nút nối về thiết bị trung tâm (Switch/Hub). <em>Ưu
+                điểm:</em> Dễ kiểm soát và quản lý tập trung. <em>Nhược điểm:</em> Cần nhiều cáp kết nối tới nút trung
+              tâm.</li>
+            <li><strong>Kiến trúc Hình tuyến (Bus):</strong> Các trạm dùng chung một đường truyền vật lý. <em>Ưu
+                điểm:</em> Cần ít cáp hơn hẳn, tiết kiệm chi phí. <em>Nhược điểm:</em> Đứt cáp trục chính làm gián đoạn
+              toàn mạng.</li>
           </ul>
 
           <div class="visual-box">
@@ -3753,45 +4416,54 @@
             <svg class="svg-frame" viewBox="0 0 540 144" aria-hidden="true">
               <!-- Star -->
               <g>
-                <rect x="4" y="4" width="168" height="136" rx="12" fill="var(--surface)" stroke="var(--border)"/>
-                <text x="88" y="25" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="var(--ink)">Hình sao (Star)</text>
-                <line x1="88" y1="74" x2="42" y2="47" stroke="var(--primary)" stroke-width="2.2"/>
-                <line x1="88" y1="74" x2="134" y2="47" stroke="var(--primary)" stroke-width="2.2"/>
-                <line x1="88" y1="74" x2="42" y2="103" stroke="var(--primary)" stroke-width="2.2"/>
-                <line x1="88" y1="74" x2="134" y2="103" stroke="var(--primary)" stroke-width="2.2"/>
-                <rect x="70" y="63" width="36" height="22" rx="6" fill="var(--primary)"/>
-                <text x="88" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="var(--on-primary)">SW</text>
-                <circle cx="42" cy="47" r="7.5" fill="var(--emerald)"/>
-                <circle cx="134" cy="47" r="7.5" fill="var(--emerald)"/>
-                <circle cx="42" cy="103" r="7.5" fill="var(--emerald)"/>
-                <circle cx="134" cy="103" r="7.5" fill="var(--emerald)"/>
-                <text x="88" y="128" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="var(--ink-muted)">Quản lý tập trung</text>
+                <rect x="4" y="4" width="168" height="136" rx="12" fill="var(--surface)" stroke="var(--border)" />
+                <text x="88" y="25" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5"
+                  font-weight="700" fill="var(--ink)">Hình sao (Star)</text>
+                <line x1="88" y1="74" x2="42" y2="47" stroke="var(--primary)" stroke-width="2.2" />
+                <line x1="88" y1="74" x2="134" y2="47" stroke="var(--primary)" stroke-width="2.2" />
+                <line x1="88" y1="74" x2="42" y2="103" stroke="var(--primary)" stroke-width="2.2" />
+                <line x1="88" y1="74" x2="134" y2="103" stroke="var(--primary)" stroke-width="2.2" />
+                <rect x="70" y="63" width="36" height="22" rx="6" fill="var(--primary)" />
+                <text x="88" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5"
+                  font-weight="700" fill="var(--on-primary)">SW</text>
+                <circle cx="42" cy="47" r="7.5" fill="var(--emerald)" />
+                <circle cx="134" cy="47" r="7.5" fill="var(--emerald)" />
+                <circle cx="42" cy="103" r="7.5" fill="var(--emerald)" />
+                <circle cx="134" cy="103" r="7.5" fill="var(--emerald)" />
+                <text x="88" y="128" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5"
+                  fill="var(--ink-muted)">Quản lý tập trung</text>
               </g>
               <!-- Bus -->
               <g>
-                <rect x="186" y="4" width="168" height="136" rx="12" fill="var(--surface)" stroke="var(--border)"/>
-                <text x="270" y="25" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="var(--ink)">Hình tuyến (Bus)</text>
-                <line x1="206" y1="74" x2="334" y2="74" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
-                <rect x="200" y="69" width="7" height="10" rx="2" fill="var(--amber)"/>
-                <rect x="333" y="69" width="7" height="10" rx="2" fill="var(--amber)"/>
-                <line x1="228" y1="74" x2="228" y2="49" stroke="var(--primary)" stroke-width="2"/>
-                <line x1="270" y1="74" x2="270" y2="99" stroke="var(--primary)" stroke-width="2"/>
-                <line x1="312" y1="74" x2="312" y2="49" stroke="var(--primary)" stroke-width="2"/>
-                <circle cx="228" cy="47" r="7.5" fill="var(--emerald)"/>
-                <circle cx="270" cy="101" r="7.5" fill="var(--emerald)"/>
-                <circle cx="312" cy="47" r="7.5" fill="var(--emerald)"/>
-                <text x="270" y="128" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="var(--ink-muted)">Chung 1 trục cáp</text>
+                <rect x="186" y="4" width="168" height="136" rx="12" fill="var(--surface)" stroke="var(--border)" />
+                <text x="270" y="25" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5"
+                  font-weight="700" fill="var(--ink)">Hình tuyến (Bus)</text>
+                <line x1="206" y1="74" x2="334" y2="74" stroke="var(--primary)" stroke-width="3.5"
+                  stroke-linecap="round" />
+                <rect x="200" y="69" width="7" height="10" rx="2" fill="var(--amber)" />
+                <rect x="333" y="69" width="7" height="10" rx="2" fill="var(--amber)" />
+                <line x1="228" y1="74" x2="228" y2="49" stroke="var(--primary)" stroke-width="2" />
+                <line x1="270" y1="74" x2="270" y2="99" stroke="var(--primary)" stroke-width="2" />
+                <line x1="312" y1="74" x2="312" y2="49" stroke="var(--primary)" stroke-width="2" />
+                <circle cx="228" cy="47" r="7.5" fill="var(--emerald)" />
+                <circle cx="270" cy="101" r="7.5" fill="var(--emerald)" />
+                <circle cx="312" cy="47" r="7.5" fill="var(--emerald)" />
+                <text x="270" y="128" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5"
+                  fill="var(--ink-muted)">Chung 1 trục cáp</text>
               </g>
               <!-- Ring -->
               <g>
-                <rect x="368" y="4" width="168" height="136" rx="12" fill="var(--surface)" stroke="var(--border)"/>
-                <text x="452" y="25" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="var(--ink)">Hình vòng (Ring)</text>
-                <circle cx="452" cy="75" r="28" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-dasharray="6 3"/>
-                <circle cx="452" cy="47" r="7.5" fill="var(--emerald)"/>
-                <circle cx="480" cy="75" r="7.5" fill="var(--emerald)"/>
-                <circle cx="452" cy="103" r="7.5" fill="var(--emerald)"/>
-                <circle cx="424" cy="75" r="7.5" fill="var(--emerald)"/>
-                <text x="452" y="128" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="var(--ink-muted)">Khép kín theo vòng</text>
+                <rect x="368" y="4" width="168" height="136" rx="12" fill="var(--surface)" stroke="var(--border)" />
+                <text x="452" y="25" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5"
+                  font-weight="700" fill="var(--ink)">Hình vòng (Ring)</text>
+                <circle cx="452" cy="75" r="28" fill="none" stroke="var(--primary)" stroke-width="2.4"
+                  stroke-dasharray="6 3" />
+                <circle cx="452" cy="47" r="7.5" fill="var(--emerald)" />
+                <circle cx="480" cy="75" r="7.5" fill="var(--emerald)" />
+                <circle cx="452" cy="103" r="7.5" fill="var(--emerald)" />
+                <circle cx="424" cy="75" r="7.5" fill="var(--emerald)" />
+                <text x="452" y="128" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5"
+                  fill="var(--ink-muted)">Khép kín theo vòng</text>
               </g>
             </svg>
           </div>
@@ -3815,13 +4487,21 @@
             </div>
           </div>
           <ul class="card-list">
-            <li><strong>Bộ giao thức Internet:</strong> <span class="mono">TCP/IP</span> (4 tầng: Application, Transport, Internet, Network Access; hỗ trợ định tuyến qua Router, khác với NetBEUI không định tuyến được).</li>
-            <li><strong>TCP vs UDP:</strong> TCP hướng kết nối, kiểm soát truyền tin cậy (ACK). UDP không kết nối, tốc độ nhanh, dùng cho truyền dữ liệu thời gian thực/video trực tuyến và DNS.</li>
-            <li><strong>Cổng &amp; Giao thức hay thi:</strong> HTTP (<span class="mono">80</span>) · HTTPS (<span class="mono">443</span>) · SMTP (gửi mail) · POP3/IMAP (nhận mail) · FTP (truyền tệp) · DHCP (cấp IP động) · ARP (dịch IP → MAC).</li>
+            <li><strong>Bộ giao thức Internet:</strong> <span class="mono">TCP/IP</span> (4 tầng: Application,
+              Transport, Internet, Network Access; hỗ trợ định tuyến qua Router, khác với NetBEUI không định tuyến
+              được).</li>
+            <li><strong>TCP vs UDP:</strong> TCP hướng kết nối, kiểm soát truyền tin cậy (ACK). UDP không kết nối, tốc
+              độ nhanh, dùng cho truyền dữ liệu thời gian thực/video trực tuyến và DNS.</li>
+            <li><strong>Cổng &amp; Giao thức hay thi:</strong> HTTP (<span class="mono">80</span>) · HTTPS (<span
+                class="mono">443</span>) · SMTP (gửi mail) · POP3/IMAP (nhận mail) · FTP (truyền tệp) · DHCP (cấp IP
+              động) · ARP (dịch IP → MAC).</li>
             <li><strong>Địa chỉ IPv4 (32 bit = 4 octet, 0–255):</strong>
-              Lớp A (bit đầu <span class="mono">0</span>, Mask <span class="mono">255.0.0.0</span>, ~127 mạng, 16 triệu host) ·
-              Lớp B (bit đầu <span class="mono">10</span>, Mask <span class="mono">255.255.0.0</span>, ~16.384 mạng, ~65.535 host) ·
-              Lớp C (bit đầu <span class="mono">110</span>, Mask <span class="mono">255.255.255.0</span>, ~2 triệu mạng, ~255/254 host).
+              Lớp A (bit đầu <span class="mono">0</span>, Mask <span class="mono">255.0.0.0</span>, ~127 mạng, 16 triệu
+              host) ·
+              Lớp B (bit đầu <span class="mono">10</span>, Mask <span class="mono">255.255.0.0</span>, ~16.384 mạng,
+              ~65.535 host) ·
+              Lớp C (bit đầu <span class="mono">110</span>, Mask <span class="mono">255.255.255.0</span>, ~2 triệu mạng,
+              ~255/254 host).
             </li>
           </ul>
 
@@ -3829,7 +4509,12 @@
           <div class="binary-lab">
             <div class="binary-lab-head">
               <span class="binary-lab-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="6" rx="1"/><rect x="14" y="14" width="4" height="6" rx="1"/><path d="M14 4h2v6M6 14h2v6M14 10h4M6 20h4"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="4" width="4" height="6" rx="1" />
+                  <rect x="14" y="14" width="4" height="6" rx="1" />
+                  <path d="M14 4h2v6M6 14h2v6M14 10h4M6 20h4" />
+                </svg>
               </span>
               <div>
                 <p class="binary-lab-title">Bảng nháp đổi 8 bit Nhị phân ↔ Thập phân</p>
@@ -3849,16 +4534,22 @@
               <button type="button" class="preset-chip" data-val="164" onclick="setBinaryDecimal(164)">164</button>
               <button type="button" class="preset-chip" data-val="178" onclick="setBinaryDecimal(178)">178</button>
               <button type="button" class="preset-chip" data-val="203" onclick="setBinaryDecimal(203)">203</button>
-              <button type="button" class="preset-chip" data-val="224" onclick="setBinaryDecimal(224)">224 (/27)</button>
-              <button type="button" class="preset-chip" data-val="240" onclick="setBinaryDecimal(240)">240 (/28)</button>
-              <button type="button" class="preset-chip is-clear" data-val="0" onclick="setBinaryDecimal(0)">Đặt về 0</button>
+              <button type="button" class="preset-chip" data-val="224" onclick="setBinaryDecimal(224)">224
+                (/27)</button>
+              <button type="button" class="preset-chip" data-val="240" onclick="setBinaryDecimal(240)">240
+                (/28)</button>
+              <button type="button" class="preset-chip is-clear" data-val="0" onclick="setBinaryDecimal(0)">Đặt về
+                0</button>
             </div>
           </div>
 
           <details class="details-box">
             <summary class="details-summary">
               <span>Bảng 3 lớp IPv4 (A / B / C) &amp; Dải IP Private hay gặp</span>
-              <svg class="details-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              <svg class="details-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
             </summary>
             <div class="details-body">
               <div class="table-wrap">
@@ -3901,14 +4592,18 @@
                   </tbody>
                 </table>
               </div>
-              <p class="kpi-caption">Lưu ý: Octet đầu <span class="mono">127.x.x.x</span> là địa chỉ Loopback dùng để tự kiểm tra máy cục bộ.</p>
+              <p class="kpi-caption">Lưu ý: Octet đầu <span class="mono">127.x.x.x</span> là địa chỉ Loopback dùng để tự
+                kiểm tra máy cục bộ.</p>
             </div>
           </details>
 
           <details class="details-box">
             <summary class="details-summary">
               <span>Bảng tra nhanh Cổng (Port) &amp; Giao thức trọng tâm hay thi</span>
-              <svg class="details-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              <svg class="details-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
             </summary>
             <div class="details-body">
               <div class="table-wrap">
@@ -3922,15 +4617,60 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr><td><strong>HTTP</strong></td><td><span class="mono">80</span></td><td>TCP</td><td>Truy cập trang web không mã hóa.</td></tr>
-                    <tr><td><strong>HTTPS</strong></td><td><span class="mono">443</span></td><td>TCP</td><td>Truy cập trang web có mã hóa bảo mật SSL/TLS.</td></tr>
-                    <tr><td><strong>FTP</strong></td><td><span class="mono">20 / 21</span></td><td>TCP</td><td>Truyền tải tệp tin qua mạng.</td></tr>
-                    <tr><td><strong>SMTP</strong></td><td><span class="mono">25</span></td><td>TCP</td><td>Gửi thư điện tử (Email) đi.</td></tr>
-                    <tr><td><strong>POP3 / IMAP</strong></td><td><span class="mono">110 / 143</span></td><td>TCP</td><td>Nhận thư điện tử từ máy chủ về máy khách.</td></tr>
-                    <tr><td><strong>DNS</strong></td><td><span class="mono">53</span></td><td>UDP / TCP</td><td>Phân giải tên miền (google.com) ↔ địa chỉ IP.</td></tr>
-                    <tr><td><strong>DHCP</strong></td><td><span class="mono">67 / 68</span></td><td>UDP</td><td>Tự động cấp phát địa chỉ IP động cho máy trạm.</td></tr>
-                    <tr><td><strong>ARP</strong></td><td>Tầng 2–3</td><td>—</td><td>Phân giải địa chỉ IP sang địa chỉ vật lý MAC.</td></tr>
-                    <tr><td><strong>ICMP (ping)</strong></td><td>Tầng 3</td><td>—</td><td>Kiểm tra kết nối thông mạng tới địa chỉ IP đích.</td></tr>
+                    <tr>
+                      <td><strong>HTTP</strong></td>
+                      <td><span class="mono">80</span></td>
+                      <td>TCP</td>
+                      <td>Truy cập trang web không mã hóa.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>HTTPS</strong></td>
+                      <td><span class="mono">443</span></td>
+                      <td>TCP</td>
+                      <td>Truy cập trang web có mã hóa bảo mật SSL/TLS.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>FTP</strong></td>
+                      <td><span class="mono">20 / 21</span></td>
+                      <td>TCP</td>
+                      <td>Truyền tải tệp tin qua mạng.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>SMTP</strong></td>
+                      <td><span class="mono">25</span></td>
+                      <td>TCP</td>
+                      <td>Gửi thư điện tử (Email) đi.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>POP3 / IMAP</strong></td>
+                      <td><span class="mono">110 / 143</span></td>
+                      <td>TCP</td>
+                      <td>Nhận thư điện tử từ máy chủ về máy khách.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>DNS</strong></td>
+                      <td><span class="mono">53</span></td>
+                      <td>UDP / TCP</td>
+                      <td>Phân giải tên miền (google.com) ↔ địa chỉ IP.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>DHCP</strong></td>
+                      <td><span class="mono">67 / 68</span></td>
+                      <td>UDP</td>
+                      <td>Tự động cấp phát địa chỉ IP động cho máy trạm.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>ARP</strong></td>
+                      <td>Tầng 2–3</td>
+                      <td>—</td>
+                      <td>Phân giải địa chỉ IP sang địa chỉ vật lý MAC.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>ICMP (ping)</strong></td>
+                      <td>Tầng 3</td>
+                      <td>—</td>
+                      <td>Kiểm tra kết nối thông mạng tới địa chỉ IP đích.</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
@@ -3956,13 +4696,18 @@
             </div>
           </div>
           <ul class="card-list">
-            <li><strong>Vai trò hệ điều hành mạng:</strong> Windows Server cung cấp hạ tầng quản trị tập trung, bảo mật cao, dịch vụ Web và công nghệ ảo hóa cho doanh nghiệp.</li>
-            <li><strong>Cài đặt &amp; Phân chia ổ đĩa:</strong> Tách riêng phân vùng hệ điều hành (ví dụ 40 GB) và phân vùng lưu trữ dữ liệu để an toàn khi bảo trì.</li>
-            <li><strong>Quản trị người dùng &amp; Nhóm:</strong> Tạo tài khoản (User), gom nhóm quyền (Group), khóa (Disable), xóa, đổi tên hoặc đặt lại mật khẩu.</li>
-            <li><strong>Chia sẻ &amp; Phân quyền:</strong> Thiết lập thư mục dùng chung (<span class="mono">Share Permissions</span>: Read, Change, Full Control) và chia sẻ máy in qua mạng (cổng LPT, COM, TCP/IP).</li>
+            <li><strong>Vai trò hệ điều hành mạng:</strong> Windows Server cung cấp hạ tầng quản trị tập trung, bảo mật
+              cao, dịch vụ Web và công nghệ ảo hóa cho doanh nghiệp.</li>
+            <li><strong>Cài đặt &amp; Phân chia ổ đĩa:</strong> Tách riêng phân vùng hệ điều hành (ví dụ 40 GB) và phân
+              vùng lưu trữ dữ liệu để an toàn khi bảo trì.</li>
+            <li><strong>Quản trị người dùng &amp; Nhóm:</strong> Tạo tài khoản (User), gom nhóm quyền (Group), khóa
+              (Disable), xóa, đổi tên hoặc đặt lại mật khẩu.</li>
+            <li><strong>Chia sẻ &amp; Phân quyền:</strong> Thiết lập thư mục dùng chung (<span class="mono">Share
+                Permissions</span>: Read, Change, Full Control) và chia sẻ máy in qua mạng (cổng LPT, COM, TCP/IP).</li>
           </ul>
           <div class="callout">
-            <strong>Lưu ý thực hành:</strong> Khi cấp quyền truy cập tài nguyên mạng, cần phối hợp quyền chia sẻ (Share) và quyền hệ thống tệp (NTFS) để tránh cấp quyền quá rộng hoặc xung đột cấm truy cập.
+            <strong>Lưu ý thực hành:</strong> Khi cấp quyền truy cập tài nguyên mạng, cần phối hợp quyền chia sẻ (Share)
+            và quyền hệ thống tệp (NTFS) để tránh cấp quyền quá rộng hoặc xung đột cấm truy cập.
           </div>
           <div class="card-actions">
             <span class="kpi-label">Quản trị tập trung tài nguyên LAN</span>
@@ -3983,10 +4728,18 @@
             </div>
           </div>
           <ul class="card-list">
-            <li><strong>Internet &amp; Trình duyệt:</strong> Kết nối qua nhà cung cấp dịch vụ (<span class="mono">ISP</span>); dùng trình duyệt web (Chrome, Cốc Cốc, Firefox…) truy cập Website; lưu ý vấn đề <strong>bản quyền</strong> khi dùng lại thông tin.</li>
-            <li><strong>Tên miền &amp; Email:</strong> Tên miền cấp cao <span class="mono">.edu</span> dành cho tổ chức giáo dục. Địa chỉ email dạng <span class="mono">ten_dang_nhap@dia_chi_may_chu</span>; đặt mật khẩu đủ mạnh (chữ hoa, thường, số), xóa thư rác, không mở tệp đính kèm lạ, đăng xuất sau khi dùng.</li>
-            <li><strong>Lưu trữ đám mây (Cloud):</strong> Public, Private và Hybrid Cloud (Google Drive, OneDrive, iCloud, Dropbox, MediaFire…).</li>
-            <li><strong>Chẩn đoán &amp; Lệnh Windows:</strong> Dùng lệnh <span class="mono">ping</span> kiểm tra thông mạng tới địa chỉ IP; nhận diện lỗi không lấy được IP từ DHCP (Windows cấp dải <span class="mono">169.254.x.x</span>), lỗi DNS (chạy trên UDP), cáp kém chất lượng và lỗi gán Proxy trình duyệt.</li>
+            <li><strong>Internet &amp; Trình duyệt:</strong> Kết nối qua nhà cung cấp dịch vụ (<span
+                class="mono">ISP</span>); dùng trình duyệt web (Chrome, Cốc Cốc, Firefox…) truy cập Website; lưu ý vấn
+              đề <strong>bản quyền</strong> khi dùng lại thông tin.</li>
+            <li><strong>Tên miền &amp; Email:</strong> Tên miền cấp cao <span class="mono">.edu</span> dành cho tổ chức
+              giáo dục. Địa chỉ email dạng <span class="mono">ten_dang_nhap@dia_chi_may_chu</span>; đặt mật khẩu đủ mạnh
+              (chữ hoa, thường, số), xóa thư rác, không mở tệp đính kèm lạ, đăng xuất sau khi dùng.</li>
+            <li><strong>Lưu trữ đám mây (Cloud):</strong> Public, Private và Hybrid Cloud (Google Drive, OneDrive,
+              iCloud, Dropbox, MediaFire…).</li>
+            <li><strong>Chẩn đoán &amp; Lệnh Windows:</strong> Dùng lệnh <span class="mono">ping</span> kiểm tra thông
+              mạng tới địa chỉ IP; nhận diện lỗi không lấy được IP từ DHCP (Windows cấp dải <span
+                class="mono">169.254.x.x</span>), lỗi DNS (chạy trên UDP), cáp kém chất lượng và lỗi gán Proxy trình
+              duyệt.</li>
           </ul>
           <div class="card-actions">
             <span class="kpi-label">Lệnh kiểm tra thông mạng: ping</span>
@@ -4006,7 +4759,8 @@
           <span class="chip" data-status="warning">Phần 2 · Khu vực bảo mật</span>
           <h2 class="section-title">Bài tập Subnetting &amp; Hướng dẫn giải chi tiết</h2>
           <p class="section-desc">
-            Bao gồm 6 bài tập chia mạng con kinh điển, máy tính kiểm tra phép AND nhị phân trực quan và phần thực hành tổng hợp. Nhập mật khẩu lớp học để mở khóa.
+            Bao gồm 6 bài tập chia mạng con kinh điển, máy tính kiểm tra phép AND nhị phân trực quan và phần thực hành
+            tổng hợp. Nhập mật khẩu lớp học để mở khóa.
           </p>
         </div>
       </div>
@@ -4015,12 +4769,17 @@
       <div id="lock-screen" class="lock-panel">
         <div class="lock-head">
           <div class="lock-icon-badge" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
           </div>
           <div>
             <h3 class="card-title" style="margin-top: 0;">Nội dung đang được bảo vệ bằng mật khẩu</h3>
             <p class="kpi-caption" style="margin-top: 4px;">
-              Nhập mật khẩu lớp học để mở khóa toàn bộ 6 bài tập chia mạng con Subnetting, công cụ tính phép AND nhị phân và hướng dẫn giải từng bước.
+              Nhập mật khẩu lớp học để mở khóa toàn bộ 6 bài tập chia mạng con Subnetting, công cụ tính phép AND nhị
+              phân và hướng dẫn giải từng bước.
             </p>
           </div>
         </div>
@@ -4030,28 +4789,32 @@
             <div class="field-group">
               <label class="field-label" for="unlock-password">Mật khẩu mở khóa</label>
               <div class="input-wrap">
-                <input
-                  type="password"
-                  id="unlock-password"
-                  class="text-input has-toggle"
-                  autocomplete="off"
-                  placeholder="Nhập mật khẩu mở khóa"
-                  aria-describedby="unlock-feedback"
-                >
-                <button
-                  type="button"
-                  class="pwd-toggle-btn"
-                  id="pwd-toggle-btn"
-                  onclick="togglePasswordVisibility()"
-                  aria-label="Hiện hoặc ẩn mật khẩu"
-                >
-                  <svg id="eye-show" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                  <svg id="eye-hide" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+                <input type="password" id="unlock-password" class="text-input has-toggle" autocomplete="off"
+                  placeholder="Nhập mật khẩu mở khóa" aria-describedby="unlock-feedback">
+                <button type="button" class="pwd-toggle-btn" id="pwd-toggle-btn" onclick="togglePasswordVisibility()"
+                  aria-label="Hiện hoặc ẩn mật khẩu">
+                  <svg id="eye-show" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg id="eye-hide" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                    <line x1="2" x2="22" y1="2" y2="22" />
+                  </svg>
                 </button>
               </div>
             </div>
             <button type="submit" class="btn btn-primary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="11" x="3" y="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+              </svg>
               Mở khóa bài tập
             </button>
           </div>
@@ -4064,7 +4827,8 @@
         <div class="unlocked-header-bar">
           <div>
             <strong>Đã mở khóa khu vực Bài tập &amp; Hướng dẫn giải chi tiết</strong>
-            <div style="font-size: 0.86rem; opacity: 0.92;">Hãy tự tính toán ra giấy và nhập kiểm tra nhanh trước khi bấm xem lời giải chi tiết từng bài.</div>
+            <div style="font-size: 0.86rem; opacity: 0.92;">Hãy tự tính toán ra giấy và nhập kiểm tra nhanh trước khi
+              bấm xem lời giải chi tiết từng bài.</div>
           </div>
           <button type="button" class="btn btn-secondary" onclick="relockExercises()">
             Khóa lại khu vực này
@@ -4083,29 +4847,36 @@
             <div class="formula-step">
               <span class="formula-step-num">Bước 01</span>
               <h4 class="formula-step-title">Xác định Lớp &amp; Mask gốc</h4>
-              <p class="formula-step-desc">Nhìn octet đầu: Lớp A (<span class="mono">/8</span>), Lớp B (<span class="mono">/16</span>), Lớp C (<span class="mono">/24</span>) để biết số bit mạng mặc định.</p>
+              <p class="formula-step-desc">Nhìn octet đầu: Lớp A (<span class="mono">/8</span>), Lớp B (<span
+                  class="mono">/16</span>), Lớp C (<span class="mono">/24</span>) để biết số bit mạng mặc định.</p>
             </div>
             <div class="formula-step">
               <span class="formula-step-num">Bước 02</span>
               <h4 class="formula-step-title">Tính số bit mượn (n)</h4>
-              <p class="formula-step-desc">Tìm <span class="mono">n</span> nhỏ nhất sao cho <span class="mono">2ⁿ ≥ số mạng con</span>. Prefix mới = Prefix gốc + <span class="mono">n</span>.</p>
+              <p class="formula-step-desc">Tìm <span class="mono">n</span> nhỏ nhất sao cho <span class="mono">2ⁿ ≥ số
+                  mạng con</span>. Prefix mới = Prefix gốc + <span class="mono">n</span>.</p>
             </div>
             <div class="formula-step">
               <span class="formula-step-num">Bước 03</span>
               <h4 class="formula-step-title">Mask mới, Host &amp; Bước nhảy</h4>
-              <p class="formula-step-desc">Số host khả dụng: <span class="mono">2ʰ − 2</span> (với <span class="mono">h = 32 − CIDR</span>). Bước nhảy: <span class="mono">k = 256 − giá trị octet chia</span>.</p>
+              <p class="formula-step-desc">Số host khả dụng: <span class="mono">2ʰ − 2</span> (với <span class="mono">h
+                  = 32 − CIDR</span>). Bước nhảy: <span class="mono">k = 256 − giá trị octet chia</span>.</p>
             </div>
             <div class="formula-step">
               <span class="formula-step-num">Bước 04</span>
               <h4 class="formula-step-title">Tìm Network &amp; Dải Host</h4>
-              <p class="formula-step-desc">Lấy <strong>IP AND Mask</strong> ra Network. Host đầu = Net + 1 · Broadcast = Net sau − 1 · Host cuối = Bcast − 1.</p>
+              <p class="formula-step-desc">Lấy <strong>IP AND Mask</strong> ra Network. Host đầu = Net + 1 · Broadcast =
+                Net sau − 1 · Host cuối = Bcast − 1.</p>
             </div>
           </div>
 
           <details class="details-box" style="background: var(--surface);">
             <summary class="details-summary">
               <span>Bảng tra nhanh Subnet Lớp C (/24 → /30): Mask · Bước nhảy · Số mạng · Số Host</span>
-              <svg class="details-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              <svg class="details-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
             </summary>
             <div class="details-body">
               <div class="table-wrap">
@@ -4121,13 +4892,62 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr><td><span class="mono">/24</span></td><td>0</td><td><span class="mono">255.255.255.0</span></td><td>1</td><td>256</td><td>254</td></tr>
-                    <tr><td><span class="mono">/25</span></td><td>1</td><td><span class="mono">255.255.255.128</span></td><td>2</td><td>128</td><td>126</td></tr>
-                    <tr><td><span class="mono">/26</span></td><td>2</td><td><span class="mono">255.255.255.192</span></td><td>4</td><td>64</td><td>62</td></tr>
-                    <tr><td><span class="mono">/27</span></td><td>3</td><td><span class="mono">255.255.255.224</span></td><td>8</td><td>32</td><td>30</td></tr>
-                    <tr><td><span class="mono">/28</span></td><td>4</td><td><span class="mono">255.255.255.240</span></td><td>16</td><td>16</td><td>14</td></tr>
-                    <tr><td><span class="mono">/29</span></td><td>5</td><td><span class="mono">255.255.255.248</span></td><td>32</td><td>8</td><td>6</td></tr>
-                    <tr><td><span class="mono">/30</span></td><td>6</td><td><span class="mono">255.255.255.252</span></td><td>64</td><td>4</td><td>2</td></tr>
+                    <tr>
+                      <td><span class="mono">/24</span></td>
+                      <td>0</td>
+                      <td><span class="mono">255.255.255.0</span></td>
+                      <td>1</td>
+                      <td>256</td>
+                      <td>254</td>
+                    </tr>
+                    <tr>
+                      <td><span class="mono">/25</span></td>
+                      <td>1</td>
+                      <td><span class="mono">255.255.255.128</span></td>
+                      <td>2</td>
+                      <td>128</td>
+                      <td>126</td>
+                    </tr>
+                    <tr>
+                      <td><span class="mono">/26</span></td>
+                      <td>2</td>
+                      <td><span class="mono">255.255.255.192</span></td>
+                      <td>4</td>
+                      <td>64</td>
+                      <td>62</td>
+                    </tr>
+                    <tr>
+                      <td><span class="mono">/27</span></td>
+                      <td>3</td>
+                      <td><span class="mono">255.255.255.224</span></td>
+                      <td>8</td>
+                      <td>32</td>
+                      <td>30</td>
+                    </tr>
+                    <tr>
+                      <td><span class="mono">/28</span></td>
+                      <td>4</td>
+                      <td><span class="mono">255.255.255.240</span></td>
+                      <td>16</td>
+                      <td>16</td>
+                      <td>14</td>
+                    </tr>
+                    <tr>
+                      <td><span class="mono">/29</span></td>
+                      <td>5</td>
+                      <td><span class="mono">255.255.255.248</span></td>
+                      <td>32</td>
+                      <td>8</td>
+                      <td>6</td>
+                    </tr>
+                    <tr>
+                      <td><span class="mono">/30</span></td>
+                      <td>6</td>
+                      <td><span class="mono">255.255.255.252</span></td>
+                      <td>64</td>
+                      <td>4</td>
+                      <td>2</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
@@ -4140,17 +4960,33 @@
           <div class="subnet-lab-head">
             <div class="subnet-lab-head-left">
               <span class="subnet-lab-icon" aria-hidden="true">
-                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="8" y1="10" y2="10"/><line x1="12" x2="12" y1="10" y2="10"/><line x1="16" x2="16" y1="10" y2="10"/><line x1="8" x2="8" y1="14" y2="14"/><line x1="12" x2="12" y1="14" y2="14"/><line x1="16" x2="16" y1="14" y2="14"/><line x1="8" x2="12" y1="18" y2="18"/><line x1="16" x2="16" y1="18" y2="18"/></svg>
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="16" height="20" x="4" y="2" rx="2" />
+                  <line x1="8" x2="16" y1="6" y2="6" />
+                  <line x1="8" x2="8" y1="10" y2="10" />
+                  <line x1="12" x2="12" y1="10" y2="10" />
+                  <line x1="16" x2="16" y1="10" y2="10" />
+                  <line x1="8" x2="8" y1="14" y2="14" />
+                  <line x1="12" x2="12" y1="14" y2="14" />
+                  <line x1="16" x2="16" y1="14" y2="14" />
+                  <line x1="8" x2="12" y1="18" y2="18" />
+                  <line x1="16" x2="16" y1="18" y2="18" />
+                </svg>
               </span>
               <div>
                 <span class="subnet-lab-kicker">Phòng Lab tương tác · IPv4 Subnetting</span>
                 <h3 class="card-title">Công cụ kiểm tra nhanh Subnetting (Phép AND nhị phân)</h3>
                 <p class="kpi-caption">
-                  Nhập IPv4 và CIDR để đối chiếu kết quả. Phần màu <span style="color: #67e8f9; font-weight: 800;">xanh lam</span> là bit Mạng (Network), phần <span style="color: #fcd34d; font-weight: 800;">vàng cam</span> là bit Host.
+                  Nhập IPv4 và CIDR để đối chiếu kết quả. Phần màu <span style="color: #67e8f9; font-weight: 800;">xanh
+                    lam</span> là bit Mạng (Network), phần <span style="color: #fcd34d; font-weight: 800;">vàng
+                    cam</span> là bit Host.
                 </p>
               </div>
             </div>
-            <span class="chip" style="background: rgba(255,255,255,0.16); color: #d2fff3; border: 1px solid rgba(255,255,255,0.26);">Tính tự động</span>
+            <span class="chip"
+              style="background: rgba(255,255,255,0.16); color: #d2fff3; border: 1px solid rgba(255,255,255,0.26);">Tính
+              tự động</span>
           </div>
 
           <div class="form-row">
@@ -4166,11 +5002,14 @@
 
           <div class="preset-row">
             <span class="kpi-label" style="margin-right: 4px;">Nạp nhanh đề bài:</span>
-            <button type="button" class="preset-chip" onclick="loadSubnetPreset('192.168.10.10', 25)">Bài 1 (/25)</button>
+            <button type="button" class="preset-chip" onclick="loadSubnetPreset('192.168.10.10', 25)">Bài 1
+              (/25)</button>
             <button type="button" class="preset-chip" onclick="loadSubnetPreset('172.16.10.1', 18)">Bài 2 (/18)</button>
             <button type="button" class="preset-chip" onclick="loadSubnetPreset('192.168.5.1', 28)">Bài 3 (/28)</button>
-            <button type="button" class="preset-chip" onclick="loadSubnetPreset('192.168.50.33', 27)">Bài 5 (/27)</button>
-            <button type="button" class="preset-chip" onclick="loadSubnetPreset('160.120.36.15', 21)">Bài 6 (/21)</button>
+            <button type="button" class="preset-chip" onclick="loadSubnetPreset('192.168.50.33', 27)">Bài 5
+              (/27)</button>
+            <button type="button" class="preset-chip" onclick="loadSubnetPreset('160.120.36.15', 21)">Bài 6
+              (/21)</button>
           </div>
 
           <p id="calc-error" class="form-feedback is-error hidden"></p>
@@ -4190,12 +5029,19 @@
           <span class="chip" data-status="info">Phần 3 · Ngân hàng 75 câu hỏi</span>
           <h2 class="section-title">Luyện tập trắc nghiệm tương tác</h2>
           <p class="section-desc">
-            Mỗi lượt hệ thống chọn ngẫu nhiên <strong>10 câu hỏi</strong> từ ngân hàng 75 câu trong tài liệu. Chọn đáp án để chấm điểm trực tiếp và xem giải thích ngay lập tức.
+            Mỗi lượt hệ thống chọn ngẫu nhiên <strong>10 câu hỏi</strong> từ ngân hàng 75 câu trong tài liệu. Chọn đáp
+            án để chấm điểm trực tiếp và xem giải thích ngay lập tức.
           </p>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 10px;">
           <button type="button" class="btn btn-primary" onclick="startNewQuiz()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
             Tạo đề mới (10 câu)
           </button>
           <button type="button" class="btn btn-subtle" id="reset-progress-btn" onclick="resetAllProgress(this)">
@@ -4207,19 +5053,27 @@
       <div class="quiz-mode-bar" aria-label="Tùy chọn chế độ và chủ đề luyện tập">
         <div class="quiz-mode-row" role="group" aria-label="Chế độ chọn câu hỏi">
           <span class="quiz-mode-label">Chế độ đề:</span>
-          <button type="button" class="mode-pill" data-mode="random" aria-pressed="true" onclick="setQuizMode('random')">10 câu ngẫu nhiên</button>
-          <button type="button" class="mode-pill" data-mode="unseen" aria-pressed="false" onclick="setQuizMode('unseen')">Ưu tiên câu chưa gặp</button>
-          <button type="button" class="mode-pill is-wrong-mode" id="btn-wrong-mode" data-mode="wrong" aria-pressed="false" onclick="setQuizMode('wrong')" disabled>
+          <button type="button" class="mode-pill" data-mode="random" aria-pressed="true"
+            onclick="setQuizMode('random')">10 câu ngẫu nhiên</button>
+          <button type="button" class="mode-pill" data-mode="unseen" aria-pressed="false"
+            onclick="setQuizMode('unseen')">Ưu tiên câu chưa gặp</button>
+          <button type="button" class="mode-pill is-wrong-mode" id="btn-wrong-mode" data-mode="wrong"
+            aria-pressed="false" onclick="setQuizMode('wrong')" disabled>
             Ôn câu đã làm sai <span class="mode-count-badge" id="wrong-count-badge">0</span>
           </button>
         </div>
         <div class="quiz-mode-row" role="group" aria-label="Lọc câu hỏi theo chủ đề">
           <span class="quiz-mode-label">Chủ đề:</span>
-          <button type="button" class="mode-pill" data-topic="all" aria-pressed="true" onclick="setQuizTopic('all')">Tất cả (75)</button>
-          <button type="button" class="mode-pill" data-topic="osi" aria-pressed="false" onclick="setQuizTopic('osi')">OSI &amp; Thiết bị</button>
-          <button type="button" class="mode-pill" data-topic="media" aria-pressed="false" onclick="setQuizTopic('media')">Cáp &amp; Tô pô</button>
-          <button type="button" class="mode-pill" data-topic="ipv4" aria-pressed="false" onclick="setQuizTopic('ipv4')">IPv4, Nhị phân &amp; Giao thức</button>
-          <button type="button" class="mode-pill" data-topic="internet" aria-pressed="false" onclick="setQuizTopic('internet')">Internet &amp; Email</button>
+          <button type="button" class="mode-pill" data-topic="all" aria-pressed="true" onclick="setQuizTopic('all')">Tất
+            cả (75)</button>
+          <button type="button" class="mode-pill" data-topic="osi" aria-pressed="false"
+            onclick="setQuizTopic('osi')">OSI &amp; Thiết bị</button>
+          <button type="button" class="mode-pill" data-topic="media" aria-pressed="false"
+            onclick="setQuizTopic('media')">Cáp &amp; Tô pô</button>
+          <button type="button" class="mode-pill" data-topic="ipv4" aria-pressed="false"
+            onclick="setQuizTopic('ipv4')">IPv4, Nhị phân &amp; Giao thức</button>
+          <button type="button" class="mode-pill" data-topic="internet" aria-pressed="false"
+            onclick="setQuizTopic('internet')">Internet &amp; Email</button>
         </div>
       </div>
 
@@ -4228,7 +5082,11 @@
           <div class="quiz-metrics">
             <div class="quiz-metric" data-tone="progress">
               <span class="quiz-metric-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
               </span>
               <div class="quiz-metric-body">
                 <span class="quiz-metric-label">Tiến độ đề hiện tại</span>
@@ -4238,7 +5096,11 @@
 
             <div class="quiz-metric" data-tone="score">
               <span class="quiz-metric-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
               </span>
               <div class="quiz-metric-body">
                 <span class="quiz-metric-label">Số câu đúng</span>
@@ -4248,7 +5110,11 @@
 
             <div class="quiz-metric" data-tone="attempts">
               <span class="quiz-metric-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
               </span>
               <div class="quiz-metric-body">
                 <span class="quiz-metric-label">Số lượt đã làm</span>
@@ -4285,7 +5151,11 @@
       <div class="quiz-exam-banner" role="region" aria-label="Tiêu đề bài trắc nghiệm">
         <div class="quiz-exam-banner-left">
           <span class="quiz-exam-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
           </span>
           <div>
             <span class="quiz-exam-kicker">Đề trắc nghiệm thực hành · 10 câu hỏi</span>
@@ -4293,7 +5163,9 @@
             <p class="quiz-exam-sub">Đọc kỹ đề bài từng câu bên dưới và chọn 1 đáp án đúng nhất (A, B, C hoặc D).</p>
           </div>
         </div>
-        <span class="chip" style="background: rgba(255,255,255,0.18); color: #ffffff; border: 1px solid rgba(255,255,255,0.28);">Đạt yêu cầu: ≥ 5/10 câu</span>
+        <span class="chip"
+          style="background: rgba(255,255,255,0.18); color: #ffffff; border: 1px solid rgba(255,255,255,0.28);">Đạt yêu
+          cầu: ≥ 5/10 câu</span>
       </div>
 
       <div class="quiz-list" id="quiz-list"></div>
@@ -4338,7 +5210,8 @@
           <span class="chip" data-status="warning">Phần 4 · Kiểm tra thường xuyên (Tính điểm)</span>
           <h2 class="section-title">Bài kiểm tra trắc nghiệm 40 câu — 45 phút</h2>
           <p class="section-desc">
-            Hệ thống lấy ngẫu nhiên <strong>40 câu hỏi</strong> từ ngân hàng 75 câu, tự động xáo trộn thứ tự câu hỏi và các đáp án A–B–C–D. Kết quả sau khi nộp sẽ tự động gửi về bảng điểm Google Sheets của giáo viên.
+            Hệ thống lấy ngẫu nhiên <strong>40 câu hỏi</strong> từ ngân hàng 75 câu, tự động xáo trộn thứ tự câu hỏi và
+            các đáp án A–B–C–D. Kết quả sau khi nộp sẽ tự động gửi về bảng điểm Google Sheets của giáo viên.
           </p>
         </div>
       </div>
@@ -4348,7 +5221,11 @@
         <div class="exam-rules-grid">
           <div class="exam-rule-tile">
             <span class="exam-rule-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
             </span>
             <div>
               <strong>40 câu trắc nghiệm</strong>
@@ -4357,7 +5234,11 @@
           </div>
           <div class="exam-rule-tile">
             <span class="exam-rule-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
             </span>
             <div>
               <strong>Thời gian 45 phút</strong>
@@ -4366,7 +5247,14 @@
           </div>
           <div class="exam-rule-tile">
             <span class="exam-rule-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8" />
+                <line x1="4" y1="20" x2="21" y2="3" />
+                <polyline points="21 16 21 21 16 21" />
+                <line x1="15" y1="15" x2="21" y2="21" />
+                <line x1="4" y1="4" x2="9" y2="9" />
+              </svg>
             </span>
             <div>
               <strong>Đề thi khóa màn hình</strong>
@@ -4375,11 +5263,15 @@
           </div>
           <div class="exam-rule-tile">
             <span class="exam-rule-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="3" rx="2" />
+                <path d="M3 9h18M3 15h18M9 3v18" />
+              </svg>
             </span>
             <div>
-              <strong>Lưu tự động điểm thi</strong>
-              <span>Ghi nhận kết quả ngay khi nộp bài</span>
+              <strong>Lưu điểm</strong>
+              <span>Ghi điểm tự động khi nộp bài</span>
             </div>
           </div>
         </div>
@@ -4387,19 +5279,28 @@
         <form class="exam-form-box" onsubmit="startTimedExam(event)" novalidate>
           <div>
             <h3 class="card-title" style="margin: 0;">Nhập thông tin học sinh để bắt đầu làm bài</h3>
-            <p class="kpi-caption" style="margin-top: 4px;">Khi bấm bắt đầu, hệ thống tự động bật <strong>Toàn màn hình (Fullscreen)</strong>, khóa nút quay lại/sao chép và giám sát chặt trên cả <strong>điện thoại &amp; máy tính</strong>. <strong>Nghiêm cấm chuyển tab, chuyển cửa sổ, mở ứng dụng khác hoặc thoát toàn màn hình</strong> — nếu vi phạm, bài thi sẽ bị <strong>hủy ngay lập tức, không ghi kết quả</strong> và yêu cầu làm lại đề mới.</p>
+            <p class="kpi-caption" style="margin-top: 4px;">Khi bấm bắt đầu, hệ thống tự động bật <strong>Toàn màn hình
+                (Fullscreen)</strong>, khóa nút quay lại/sao chép và giám sát chặt trên cả <strong>điện thoại &amp; máy
+                tính</strong>. <strong>Nghiêm cấm chuyển tab, chuyển cửa sổ, mở ứng dụng khác hoặc thoát toàn màn
+                hình</strong> — nếu vi phạm, bài thi sẽ bị <strong>hủy ngay lập tức, không ghi kết quả</strong> và yêu
+              cầu làm lại đề mới.</p>
           </div>
           <div class="form-row">
             <div class="field-group">
               <label class="field-label" for="exam-student-name">Họ và tên học sinh *</label>
-              <input type="text" id="exam-student-name" class="text-input" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" required>
+              <input type="text" id="exam-student-name" class="text-input" placeholder="Ví dụ: Nguyễn Văn An"
+                autocomplete="name" required>
             </div>
             <div class="field-group" style="max-width: 240px;">
               <label class="field-label" for="exam-student-class">Lớp *</label>
-              <input type="text" id="exam-student-class" class="text-input" placeholder="Ví dụ: THU1K18 / QTMK18" autocomplete="organization" required>
+              <input type="text" id="exam-student-class" class="text-input" placeholder="Ví dụ: THU1K18 / QTMK18"
+                autocomplete="organization" required>
             </div>
             <button type="submit" class="btn btn-submit-exam" style="min-height: 44px;">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
               Bắt đầu làm bài (45:00)
             </button>
           </div>
@@ -4416,11 +5317,17 @@
               <span class="exam-meta-pill" id="exam-active-class">Lớp</span>
               <span class="exam-meta-pill" id="exam-active-code">MĐ-0000</span>
               <span class="exam-meta-pill" id="exam-answered-pill">Đã chọn: 0 / 40</span>
-              <span class="exam-meta-pill is-lock-active" id="exam-violation-pill" title="Chế độ khóa màn hình chống chuyển cửa sổ đang hoạt động">Đang khóa màn hình · Cấm rời trang</span>
+              <span class="exam-meta-pill is-lock-active" id="exam-violation-pill"
+                title="Chế độ khóa màn hình chống chuyển cửa sổ đang hoạt động">Đang khóa màn hình · Cấm rời
+                trang</span>
             </div>
             <div class="exam-controls-right">
               <div class="exam-timer-box" id="exam-timer-box" aria-live="off" title="Thời gian còn lại">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
                 <span id="exam-timer-display">45:00</span>
               </div>
               <button type="button" class="btn btn-submit-exam" onclick="requestSubmitExam()">
@@ -4428,7 +5335,8 @@
               </button>
             </div>
           </div>
-          <div class="quiz-progress-bar" style="background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.2);" aria-hidden="true">
+          <div class="quiz-progress-bar"
+            style="background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.2);" aria-hidden="true">
             <div class="quiz-progress-fill" id="exam-progress-fill" style="width: 0%;"></div>
           </div>
         </div>
@@ -4437,10 +5345,12 @@
         <div id="exam-confirm-banner" class="exam-confirm-banner hidden" role="alert">
           <div id="exam-confirm-text" style="font-weight: 700;">Bạn có chắc chắn muốn nộp bài ngay bây giờ không?</div>
           <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-            <button type="button" class="btn btn-submit-exam" style="min-height: 38px; padding: 6px 16px;" onclick="submitTimedExam('Học sinh nộp bài')">
+            <button type="button" class="btn btn-submit-exam" style="min-height: 38px; padding: 6px 16px;"
+              onclick="submitTimedExam('Học sinh nộp bài')">
               Xác nhận nộp bài
             </button>
-            <button type="button" class="btn btn-subtle" style="min-height: 38px; padding: 6px 14px;" onclick="cancelSubmitExam()">
+            <button type="button" class="btn btn-subtle" style="min-height: 38px; padding: 6px 14px;"
+              onclick="cancelSubmitExam()">
               Tiếp tục làm bài
             </button>
           </div>
@@ -4453,12 +5363,17 @@
             <details class="exam-nav-panel" id="exam-nav-details" open>
               <summary class="exam-nav-summary">
                 <span style="display: inline-flex; align-items: center; gap: 6px;">
-                  <svg class="details-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  <svg class="details-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
                   <span id="exam-nav-summary-text">Bảng chọn nhanh 40 câu hỏi (0 / 40)</span>
                 </span>
                 <span class="quiz-nav-legend" aria-hidden="true">
                   <span class="legend-item"><span class="legend-swatch"></span>Chưa chọn</span>
-                  <span class="legend-item"><span class="legend-swatch" style="background: var(--primary); border-color: var(--primary);"></span>Đã chọn</span>
+                  <span class="legend-item"><span class="legend-swatch"
+                      style="background: var(--primary); border-color: var(--primary);"></span>Đã chọn</span>
                 </span>
               </summary>
               <div class="exam-nav-grid" id="exam-nav-grid"></div>
@@ -4496,7 +5411,8 @@
           <div class="exam-result-hero">
             <div>
               <span class="chip" id="exam-result-grade-chip">Hoàn thành bài kiểm tra</span>
-              <h3 class="card-title" id="exam-result-student-title" style="margin-top: 8px;">Kết quả bài kiểm tra thường xuyên</h3>
+              <h3 class="card-title" id="exam-result-student-title" style="margin-top: 8px;">Kết quả bài kiểm tra thường
+                xuyên</h3>
               <p class="kpi-caption" id="exam-result-meta" style="margin-top: 4px;"></p>
             </div>
             <div class="exam-score-big" id="exam-result-score10">0.00 <small>/ 10</small></div>
@@ -4522,13 +5438,19 @@
           </div>
 
           <div class="exam-security-note">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span>Đáp án chi tiết của 40 câu hỏi được ẩn sau khi nộp nhằm đảm bảo bảo mật đề kiểm tra cho các lớp khác.</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="11" x="3" y="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <span>Đáp án chi tiết của 40 câu hỏi được ẩn sau khi nộp nhằm đảm bảo bảo mật đề kiểm tra cho các lớp
+              khác.</span>
           </div>
 
           <div class="sheets-status-box" id="exam-sheets-status">
             <span id="exam-sheets-msg">Đang chuẩn bị gửi kết quả về Google Sheets...</span>
-            <button type="button" class="btn btn-secondary hidden" id="exam-retry-sheets-btn" style="min-height: 36px; padding: 6px 14px; font-size: 0.84rem;" onclick="retrySendExamToSheets()">
+            <button type="button" class="btn btn-secondary hidden" id="exam-retry-sheets-btn"
+              style="min-height: 36px; padding: 6px 14px; font-size: 0.84rem;" onclick="retrySendExamToSheets()">
               Thử gửi lại
             </button>
           </div>
@@ -4548,7 +5470,8 @@
     <!-- FOOTER -->
     <footer class="site-footer">
       <div>
-        <strong>Tài liệu tham khảo:</strong> Giáo trình Môn học Mạng Máy Tính (MH09 · 45 giờ), Bộ bài tập Subnetting &amp; Ngân hàng 75 câu hỏi trắc nghiệm.
+        <strong>Tài liệu tham khảo:</strong> Giáo trình Môn học Mạng Máy Tính (MH09 · 45 giờ), Bộ bài tập Subnetting
+        &amp; Ngân hàng 75 câu hỏi trắc nghiệm.
       </div>
       <div>
         HTML độc lập · Hỗ trợ Sáng/Tối · Tối ưu di động &amp; máy tính.
@@ -4558,26 +5481,39 @@
   </main>
 
   <!-- BACK TO TOP BUTTON -->
-  <button type="button" class="back-to-top" id="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Cuộn lên đầu trang" title="Lên đầu trang">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  <button type="button" class="back-to-top" id="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    aria-label="Cuộn lên đầu trang" title="Lên đầu trang">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
   </button>
 
   <!-- FULLSCREEN / WINDOW LOCKDOWN VIOLATION OVERLAY -->
-  <div id="exam-lock-overlay" class="exam-lock-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="exam-lock-title">
+  <div id="exam-lock-overlay" class="exam-lock-overlay hidden" role="dialog" aria-modal="true"
+    aria-labelledby="exam-lock-title">
     <div class="exam-lock-card">
       <div class="exam-lock-emblem" aria-hidden="true">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+          <path d="M12 8v4" />
+          <path d="M12 16h.01" />
+        </svg>
       </div>
       <h3 id="exam-lock-title">Bài kiểm tra đã bị hủy!</h3>
       <p id="exam-lock-desc">
-        Hệ thống phát hiện bạn đã chuyển cửa sổ, chuyển tab/ứng dụng khác hoặc thoát chế độ Toàn màn hình khi đang làm bài.
+        Hệ thống phát hiện bạn đã chuyển cửa sổ, chuyển tab/ứng dụng khác hoặc thoát chế độ Toàn màn hình khi đang làm
+        bài.
       </p>
       <div class="exam-lock-counter" id="exam-lock-counter">KHÔNG GHI NHẬN KẾT QUẢ · YÊU CẦU LÀM LẠI</div>
       <p class="exam-lock-subnote">
-        Toàn bộ câu trả lời của lượt thi vừa rồi đã bị xóa và không gửi về bảng điểm Google Sheets. Hãy bấm nút bên dưới để làm lại đề mới hoàn toàn.
+        Toàn bộ câu trả lời của lượt thi vừa rồi đã bị xóa và không gửi về bảng điểm Google Sheets. Hãy bấm nút bên dưới
+        để làm lại đề mới hoàn toàn.
       </p>
       <div class="exam-lock-actions">
-        <button type="button" id="exam-lock-restart-btn" class="btn btn-submit-exam" style="width: 100%; min-height: 48px; font-size: 0.96rem;" onclick="restartExamAfterViolation()">
+        <button type="button" id="exam-lock-restart-btn" class="btn btn-submit-exam"
+          style="width: 100%; min-height: 48px; font-size: 0.96rem;" onclick="restartExamAfterViolation()">
           Làm lại bài kiểm tra mới (40 câu khác)
         </button>
         <button type="button" class="btn exam-lock-secondary-btn" onclick="exitInvalidatedExamToStart()">
@@ -4851,7 +5787,7 @@
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       const next = isDark ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('mmt_theme', next); } catch (e) {}
+      try { localStorage.setItem('mmt_theme', next); } catch (e) { }
       syncThemeIcons();
     }
 
@@ -4863,13 +5799,13 @@
     function saveAppState() {
       try {
         localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {}
+      } catch (e) { }
 
       try {
         if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
-          Promise.resolve(window.notebookAppApi.setAppState(appState)).catch(function () {});
+          Promise.resolve(window.notebookAppApi.setAppState(appState)).catch(function () { });
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     function applySavedState(saved) {
@@ -4890,17 +5826,17 @@
           applySavedState(JSON.parse(raw));
           hasLocalState = true;
         }
-      } catch (e) {}
+      } catch (e) { }
 
       if (!hasLocalState && window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
-        Promise.resolve(window.notebookAppApi.getAppState()).then(function(saved) {
+        Promise.resolve(window.notebookAppApi.getAppState()).then(function (saved) {
           applySavedState(saved);
-          try { localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+          try { localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(appState)); } catch (e) { }
           syncLessonButtons();
           applyLockView();
           syncQuizModeUI();
           updateQuizStatus();
-        }).catch(function () {});
+        }).catch(function () { });
       }
     }
 
@@ -5007,7 +5943,7 @@
 
     function filterLessons(group, btn) {
       activeLessonGroup = group;
-      document.querySelectorAll('.filter-btn').forEach(function(b) {
+      document.querySelectorAll('.filter-btn').forEach(function (b) {
         b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
       });
       applyTheoryFilters();
@@ -5019,7 +5955,7 @@
       const cards = document.querySelectorAll('#theory-grid .card');
       let visibleCount = 0;
 
-      cards.forEach(function(card) {
+      cards.forEach(function (card) {
         const cardGroup = card.getAttribute('data-group');
         const groupMatch = activeLessonGroup === 'all' || cardGroup === activeLessonGroup;
         const textMatch = !query || card.textContent.toLowerCase().includes(query);
@@ -5040,7 +5976,7 @@
       const detail = document.getElementById('osi-detail');
       if (!stack || !detail) return;
 
-      stack.innerHTML = OSI_LAYERS.map(function(l) {
+      stack.innerHTML = OSI_LAYERS.map(function (l) {
         const isSel = l.num === selectedOsiLayer;
         return `<button type="button" class="osi-row${isSel ? ' is-selected' : ''}" data-pdu="${l.pdu}" aria-pressed="${isSel}" onclick="selectOsiLayer(${l.num})">
           <span class="osi-num">${l.num}</span>
@@ -5049,7 +5985,7 @@
         </button>`;
       }).join('');
 
-      const active = OSI_LAYERS.find(function(l) { return l.num === selectedOsiLayer; }) || OSI_LAYERS[4];
+      const active = OSI_LAYERS.find(function (l) { return l.num === selectedOsiLayer; }) || OSI_LAYERS[4];
       detail.innerHTML = `
         <div><strong>Tầng ${active.num} — ${active.name} (${active.vi}):</strong> ${active.role}</div>
         <div><strong>Giao thức:</strong> ${active.proto} · <strong>Thiết bị:</strong> ${active.dev}</div>
@@ -5070,7 +6006,7 @@
       const wires = CABLE_STANDARDS[std] || CABLE_STANDARDS.T568A;
       const plug = document.getElementById('rj45-plug');
       if (plug) {
-        plug.innerHTML = wires.map(function(w) {
+        plug.innerHTML = wires.map(function (w) {
           return `<div class="rj45-bar-item">
             <span class="rj45-bar-wire ${w.cls}"></span>
             <span class="rj45-bar-num">${w.pin}</span>
@@ -5080,7 +6016,7 @@
 
       const grid = document.getElementById('wire-grid');
       if (grid) {
-        grid.innerHTML = wires.map(function(w) {
+        grid.innerHTML = wires.map(function (w) {
           return `<div class="wire-pin">
             <span class="wire-swatch ${w.cls}" aria-hidden="true"></span>
             <span>${w.pin}. ${w.name}</span>
@@ -5098,7 +6034,7 @@
       let sum = 0;
       let binStr = ``;
       const activeWeights = [];
-      strip.innerHTML = binaryBits.map(function(b, idx) {
+      strip.innerHTML = binaryBits.map(function (b, idx) {
         if (b === 1) {
           sum += weights[idx];
           activeWeights.push(weights[idx]);
@@ -5118,7 +6054,7 @@
           ? `${activeWeights.join(' + ')} = ${sum}`
           : `Chưa bật bit nào = 0`;
       }
-      document.querySelectorAll('#bin-presets .preset-chip[data-val]').forEach(function(btn) {
+      document.querySelectorAll('#bin-presets .preset-chip[data-val]').forEach(function (btn) {
         const v = Number(btn.getAttribute('data-val'));
         btn.classList.toggle('is-active', v === sum && v !== 0);
       });
@@ -5220,11 +6156,11 @@
     function renderExercises() {
       const grid = document.getElementById('exercise-grid');
       if (!grid) return;
-      grid.innerHTML = EXERCISES.map(function(ex) {
-        const promptLines = ex.prompt.split('\n').map(function(line) {
+      grid.innerHTML = EXERCISES.map(function (ex) {
+        const promptLines = ex.prompt.split('\n').map(function (line) {
           return `<p style="margin: 0; color: var(--ink-secondary);">${line}</p>`;
         }).join('');
-        const stepItems = ex.steps.map(function(st) {
+        const stepItems = ex.steps.map(function (st) {
           return `<li>${st}</li>`;
         }).join('');
         const binPart = ex.binaryBlock
@@ -5277,14 +6213,14 @@
     }
 
     function checkExerciseAnswer(id) {
-      const ex = EXERCISES.find(function(e) { return e.id === id; });
+      const ex = EXERCISES.find(function (e) { return e.id === id; });
       if (!ex || !ex.selfCheck) return;
       const in1 = document.getElementById(`sc-${id}-1`);
       const in2 = document.getElementById(`sc-${id}-2`);
       const res = document.getElementById(`sc-res-${id}`);
       if (!in1 || !in2 || !res) return;
 
-      const norm = function(v) { return v.trim().toLowerCase().replace(/\s+/g, ''); };
+      const norm = function (v) { return v.trim().toLowerCase().replace(/\s+/g, ''); };
       const v1 = norm(in1.value);
       const v2 = norm(in2.value);
       res.classList.remove('hidden');
@@ -5426,7 +6362,7 @@
         { label: `Số Host khả dụng`, val: `${usableHosts.toLocaleString('vi-VN')} máy` }
       ];
 
-      resEl.innerHTML = stats.map(function(s) {
+      resEl.innerHTML = stats.map(function (s) {
         return `<div class="subnet-stat">
           <span class="subnet-stat-label">${s.label}</span>
           <span class="subnet-stat-val">${s.val}</span>
@@ -5465,10 +6401,10 @@
         quizMode = 'random';
       }
 
-      document.querySelectorAll('.mode-pill[data-mode]').forEach(function(b) {
+      document.querySelectorAll('.mode-pill[data-mode]').forEach(function (b) {
         b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === quizMode));
       });
-      document.querySelectorAll('.mode-pill[data-topic]').forEach(function(b) {
+      document.querySelectorAll('.mode-pill[data-topic]').forEach(function (b) {
         b.setAttribute('aria-pressed', String(b.getAttribute('data-topic') === quizTopic));
       });
     }
@@ -5490,20 +6426,20 @@
     function pickQuizQuestions() {
       let basePool = quizTopic === 'all'
         ? QUESTION_BANK.slice()
-        : QUESTION_BANK.filter(function(item) { return item.topic === quizTopic; });
+        : QUESTION_BANK.filter(function (item) { return item.topic === quizTopic; });
 
       if (quizMode === 'wrong') {
-        const wrongSet = QUESTION_BANK.filter(function(item) {
+        const wrongSet = QUESTION_BANK.filter(function (item) {
           return appState.wrongQuestionIds.includes(item.id);
         });
         return shuffleArray(wrongSet).slice(0, 10);
       }
 
       if (quizMode === 'unseen') {
-        const unseen = shuffleArray(basePool.filter(function(item) {
+        const unseen = shuffleArray(basePool.filter(function (item) {
           return !appState.seenQuestionIds.includes(item.id);
         }));
-        const seen = shuffleArray(basePool.filter(function(item) {
+        const seen = shuffleArray(basePool.filter(function (item) {
           return appState.seenQuestionIds.includes(item.id);
         }));
         return unseen.concat(seen).slice(0, 10);
@@ -5543,7 +6479,7 @@
     function renderQuizNavStrip() {
       const strip = document.getElementById('quiz-nav-strip');
       if (!strip) return;
-      strip.innerHTML = currentQuiz.map(function(item, qIdx) {
+      strip.innerHTML = currentQuiz.map(function (item, qIdx) {
         const chosen = quizAnswers[qIdx];
         const isAnswered = typeof chosen === 'number';
         let cls = 'q-dot';
@@ -5556,7 +6492,7 @@
       const list = document.getElementById('quiz-list');
       if (!list) return;
       const total = currentQuiz.length;
-      list.innerHTML = currentQuiz.map(function(item, qIdx) {
+      list.innerHTML = currentQuiz.map(function (item, qIdx) {
         const chosen = quizAnswers[qIdx];
         const isAnswered = typeof chosen === 'number';
         const isCorrect = isAnswered && chosen === item.ans;
@@ -5565,11 +6501,11 @@
 
         const statusBadge = isAnswered
           ? (isCorrect
-              ? `<span class="chip">✓ Chính xác</span>`
-              : `<span class="chip" data-status="alert">✕ Chưa đúng</span>`)
+            ? `<span class="chip">✓ Chính xác</span>`
+            : `<span class="chip" data-status="alert">✕ Chưa đúng</span>`)
           : `<span class="chip" data-status="info">Ngân hàng #${item.id}</span>`;
 
-        const optionsHtml = item.opts.map(function(optText, oIdx) {
+        const optionsHtml = item.opts.map(function (optText, oIdx) {
           let optCls = `option-btn`;
           if (isAnswered) {
             if (oIdx === item.ans) optCls += ` opt-correct`;
@@ -5735,7 +6671,7 @@
       if (btn.dataset.armed !== 'true') {
         btn.dataset.armed = 'true';
         btn.textContent = `Nhấn lần nữa để xác nhận xóa`;
-        setTimeout(function() {
+        setTimeout(function () {
           if (btn.dataset.armed === 'true') {
             btn.dataset.armed = 'false';
             btn.textContent = `Đặt lại tiến độ`;
@@ -5769,7 +6705,7 @@
       const progressBar = document.getElementById('scroll-progress');
       const backBtn = document.getElementById('back-to-top');
       const navLinks = Array.from(document.querySelectorAll('.topbar-link'));
-      const sections = navLinks.map(function(l) {
+      const sections = navLinks.map(function (l) {
         return document.getElementById(l.dataset.section);
       }).filter(Boolean);
 
@@ -5777,7 +6713,7 @@
       function onScroll() {
         if (ticking) return;
         ticking = true;
-        requestAnimationFrame(function() {
+        requestAnimationFrame(function () {
           const scrollTop = window.scrollY || document.documentElement.scrollTop;
           const docHeight = document.documentElement.scrollHeight - window.innerHeight;
           const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
@@ -5789,7 +6725,7 @@
             const rect = sections[i].getBoundingClientRect();
             if (rect.top <= 140) activeId = sections[i].id;
           }
-          navLinks.forEach(function(link) {
+          navLinks.forEach(function (link) {
             link.classList.toggle('is-active', link.dataset.section === activeId);
           });
           ticking = false;
@@ -5804,11 +6740,11 @@
       if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) return;
       const items = document.querySelectorAll('.reveal-item');
       if (!('IntersectionObserver' in window)) {
-        items.forEach(function(el) { el.classList.add('is-visible'); });
+        items.forEach(function (el) { el.classList.add('is-visible'); });
         return;
       }
-      const obs = new IntersectionObserver(function(entries, observer) {
-        entries.forEach(function(entry) {
+      const obs = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
             observer.unobserve(entry.target);
@@ -5816,7 +6752,7 @@
         });
       }, { threshold: 0.08 });
 
-      items.forEach(function(el) { obs.observe(el); });
+      items.forEach(function (el) { obs.observe(el); });
     }
 
     // =========================================================================
@@ -5871,33 +6807,33 @@
         else if (el.webkitRequestFullscreen) p = el.webkitRequestFullscreen();
         else if (el.msRequestFullscreen) p = el.msRequestFullscreen();
         if (p && typeof p.then === 'function') {
-          p.then(function() {
+          p.then(function () {
             if (examState.active && !examState.submitted && isInFullscreen()) {
               examEnteredFullscreen = true;
             }
-          }).catch(function() {});
+          }).catch(function () { });
         }
       } catch (e) {
         try {
           if (el.requestFullscreen) {
             const p2 = el.requestFullscreen();
             if (p2 && typeof p2.then === 'function') {
-              p2.then(function() {
+              p2.then(function () {
                 if (examState.active && !examState.submitted && isInFullscreen()) {
                   examEnteredFullscreen = true;
                 }
-              }).catch(function() {});
+              }).catch(function () { });
             }
           }
-        } catch (e2) {}
+        } catch (e2) { }
       }
 
       // Trên Chrome/Edge (HTTPS), khóa phím Escape/F11 để tránh ấn nhầm thoát toàn màn hình
       try {
         if (navigator.keyboard && typeof navigator.keyboard.lock === 'function') {
-          navigator.keyboard.lock(['Escape', 'F11']).catch(function() {});
+          navigator.keyboard.lock(['Escape', 'F11']).catch(function () { });
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     function exitExamFullscreen() {
@@ -5905,7 +6841,7 @@
         if (navigator.keyboard && typeof navigator.keyboard.unlock === 'function') {
           navigator.keyboard.unlock();
         }
-      } catch (e) {}
+      } catch (e) { }
 
       try {
         if (isInFullscreen()) {
@@ -5913,9 +6849,9 @@
           if (document.exitFullscreen) p = document.exitFullscreen();
           else if (document.webkitExitFullscreen) p = document.webkitExitFullscreen();
           else if (document.msExitFullscreen) p = document.msExitFullscreen();
-          if (p && typeof p.catch === 'function') p.catch(function() {});
+          if (p && typeof p.catch === 'function') p.catch(function () { });
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     function updateViolationPillUI() {
@@ -5932,7 +6868,7 @@
       toast.textContent = message;
       toast.classList.remove('hidden');
       if (lockToastTimer) clearTimeout(lockToastTimer);
-      lockToastTimer = setTimeout(function() {
+      lockToastTimer = setTimeout(function () {
         toast.classList.add('hidden');
       }, 2600);
     }
@@ -5950,7 +6886,7 @@
         const hasStudent = Boolean(
           (lastInvalidatedStudent.name && lastInvalidatedStudent.cls) ||
           (((document.getElementById('exam-student-name') || {}).value || '').trim() &&
-           ((document.getElementById('exam-student-class') || {}).value || '').trim())
+            ((document.getElementById('exam-student-class') || {}).value || '').trim())
         );
         restartBtn.textContent = hasStudent
           ? `Làm lại bài kiểm tra mới (40 câu khác)`
@@ -5996,7 +6932,7 @@
           name: lastInvalidatedStudent.name,
           cls: lastInvalidatedStudent.cls
         }));
-      } catch (e) {}
+      } catch (e) { }
 
       // Tắt giám sát nhưng giữ overlay hủy bài và tuyệt đối không gửi kết quả lên Google Sheets
       disableExamLockdown(true);
@@ -6032,7 +6968,7 @@
       hideExamLockOverlay();
       try {
         sessionStorage.removeItem(EXAM_INVALIDATED_KEY);
-      } catch (e) {}
+      } catch (e) { }
 
       const nameInput = document.getElementById('exam-student-name');
       const classInput = document.getElementById('exam-student-class');
@@ -6052,7 +6988,7 @@
       hideExamLockOverlay();
       try {
         sessionStorage.removeItem(EXAM_INVALIDATED_KEY);
-      } catch (e) {}
+      } catch (e) { }
       document.documentElement.classList.remove('exam-in-progress');
       document.body.classList.remove('exam-in-progress');
       const startScreen = document.getElementById('exam-start-screen');
@@ -6095,7 +7031,7 @@
       if (now < lockdownGraceUntil || now < orientationGraceUntil) return;
 
       if (blurCheckTimer) clearTimeout(blurCheckTimer);
-      blurCheckTimer = setTimeout(function() {
+      blurCheckTimer = setTimeout(function () {
         blurCheckTimer = null;
         if (!examState.active || examState.submitted || examState.invalidated) return;
         const t = Date.now();
@@ -6121,7 +7057,7 @@
       if (!examState.active || examState.submitted || examState.invalidated) return;
       try {
         history.pushState({ examLocked: true }, '', window.location.href);
-      } catch (e) {}
+      } catch (e) { }
       showExamLockToast('Đang khóa màn hình thi — Không thể quay lại trang trước khi chưa nộp bài!');
     }
 
@@ -6153,7 +7089,7 @@
     function enableExamLockdown() {
       try {
         history.pushState({ examLocked: true }, '', window.location.href);
-      } catch (e) {}
+      } catch (e) { }
       window.addEventListener('beforeunload', handleExamBeforeUnload);
       window.addEventListener('popstate', handleExamPopState);
       window.addEventListener('pagehide', handleExamPageHide);
@@ -6215,7 +7151,7 @@
         } else {
           sessionStorage.removeItem(EXAM_SESSION_KEY);
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     function handleExamBeforeUnload(e) {
@@ -6228,16 +7164,16 @@
 
     function buildShuffledExamQuestions() {
       const picked = shuffleArray(QUESTION_BANK).slice(0, EXAM_QUESTION_COUNT);
-      return picked.map(function(item) {
-        const indexedOpts = item.opts.map(function(text, idx) {
+      return picked.map(function (item) {
+        const indexedOpts = item.opts.map(function (text, idx) {
           return { text: text, isCorrect: idx === item.ans };
         });
         const shuffled = shuffleArray(indexedOpts);
-        const correctIdx = shuffled.findIndex(function(o) { return o.isCorrect; });
+        const correctIdx = shuffled.findIndex(function (o) { return o.isCorrect; });
         return {
           id: item.id,
           q: item.q,
-          opts: shuffled.map(function(o) { return o.text; }),
+          opts: shuffled.map(function (o) { return o.text; }),
           correctIdx: correctIdx
         };
       });
@@ -6260,14 +7196,14 @@
     function launchNewTimedExam(studentName, studentClass) {
       try {
         sessionStorage.removeItem(EXAM_INVALIDATED_KEY);
-      } catch (e) {}
+      } catch (e) { }
 
       // Ẩn bàn phím ảo trên điện thoại trước khi bật chế độ khóa toàn màn hình
       try {
         if (document.activeElement && typeof document.activeElement.blur === 'function') {
           document.activeElement.blur();
         }
-      } catch (e) {}
+      } catch (e) { }
 
       const now = Date.now();
       const randCode = Math.floor(1000 + Math.random() * 9000);
@@ -6386,7 +7322,7 @@
       if (!list) return;
       const total = examState.questions.length;
 
-      list.innerHTML = examState.questions.map(function(item, qIdx) {
+      list.innerHTML = examState.questions.map(function (item, qIdx) {
         const chosen = examState.answers[qIdx];
         const isChosen = typeof chosen === 'number';
         const qNumLabel = String(qIdx + 1).padStart(2, '0');
@@ -6394,7 +7330,7 @@
           ? `<span class="chip">Đã chọn đáp án ${LETTERS[chosen]}</span>`
           : `<span class="chip" data-status="warning">Chưa chọn</span>`;
 
-        const optionsHtml = item.opts.map(function(optText, oIdx) {
+        const optionsHtml = item.opts.map(function (optText, oIdx) {
           const selCls = chosen === oIdx ? ' opt-selected' : '';
           return `<button type="button" class="option-btn${selCls}" onclick="selectExamOption(${qIdx}, ${oIdx})">
             <span class="option-letter">${LETTERS[oIdx]}</span>
@@ -6425,7 +7361,7 @@
     function renderExamNavGrid() {
       const grid = document.getElementById('exam-nav-grid');
       if (!grid) return;
-      grid.innerHTML = examState.questions.map(function(_, qIdx) {
+      grid.innerHTML = examState.questions.map(function (_, qIdx) {
         const answered = typeof examState.answers[qIdx] === 'number';
         return `<button type="button" class="exam-q-dot${answered ? ' is-answered' : ''}" onclick="scrollToExamQuestion(${qIdx})" title="Đi tới câu ${qIdx + 1}">${qIdx + 1}</button>`;
       }).join('');
@@ -6462,7 +7398,7 @@
           chip.textContent = `Đã chọn đáp án ${LETTERS[oIdx]}`;
         }
         const btns = card.querySelectorAll('.option-btn');
-        btns.forEach(function(b, idx) {
+        btns.forEach(function (b, idx) {
           b.classList.toggle('opt-selected', idx === oIdx);
         });
       }
@@ -6512,7 +7448,7 @@
       if (examTimerInterval) clearInterval(examTimerInterval);
       try {
         sessionStorage.removeItem(EXAM_INVALIDATED_KEY);
-      } catch (e) {}
+      } catch (e) { }
       disableExamLockdown(false);
       saveActiveExamSession();
 
@@ -6656,13 +7592,13 @@
       const summary = `PHIẾU ĐIỂM KIỂM TRA THƯỜNG XUYÊN - MẠNG MÁY TÍNH (MH09)\nHọ và tên: ${p.studentName}\nLớp: ${p.studentClass}\nMã đề: ${p.examCode}\nSố câu đúng: ${p.correctCount}/${p.totalQuestions} (${p.percent}%)\nĐiểm số: ${p.score10.toFixed(2)} / 10 (${p.grade})\nThời gian làm bài: ${p.durationText}\nThời điểm nộp: ${p.submittedAt}`;
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(summary).then(function() {
+        navigator.clipboard.writeText(summary).then(function () {
           if (btn) {
             const old = btn.textContent;
             btn.textContent = `✓ Đã sao chép phiếu điểm`;
-            setTimeout(function() { btn.textContent = old; }, 2500);
+            setTimeout(function () { btn.textContent = old; }, 2500);
           }
-        }).catch(function() {});
+        }).catch(function () { });
       }
     }
 
@@ -6698,7 +7634,7 @@
                 cls: parsed.cls || ''
               };
             }
-          } catch (e2) {}
+          } catch (e2) { }
           const nameInput = document.getElementById('exam-student-name');
           const classInput = document.getElementById('exam-student-class');
           if (nameInput && lastInvalidatedStudent.name) nameInput.value = lastInvalidatedStudent.name;
@@ -6720,7 +7656,7 @@
             showInvalidatedExamOverlay('Phiên làm bài trước đó đã bị gián đoạn do tải lại hoặc rời khỏi trang thi.');
           }
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     // =========================================================================
@@ -6752,4 +7688,5 @@
     document.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
+
 </html>
