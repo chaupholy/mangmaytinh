@@ -5292,7 +5292,7 @@
                 autocomplete="name" required>
             </div>
             <div class="field-group" style="max-width: 240px;">
-              <label class="field-label" for="exam-student-class">Lớp *</label>
+              <label class="field-label" for="exam-student-class">Mã lớp *</label>
               <input type="text" id="exam-student-class" class="text-input" placeholder="Ví dụ: THU1K18 / QTMK18"
                 autocomplete="organization" required>
             </div>
@@ -7193,7 +7193,18 @@
       return `${String(mm).padStart(2, '0')} phút ${String(ss).padStart(2, '0')} giây`;
     }
 
+    function normalizeClassCode(raw) {
+      return String(raw || '')
+        .trim()
+        .replace(/^(lớp|lop)\s*[:\-]?\s*/i, '')
+        .replace(/\s+/g, '')
+        .replace(/[:\\/?*\[\]]+/g, '-')
+        .replace(/^'+|'+$/g, '')
+        .toUpperCase();
+    }
+
     function launchNewTimedExam(studentName, studentClass) {
+      studentClass = normalizeClassCode(studentClass);
       try {
         sessionStorage.removeItem(EXAM_INVALIDATED_KEY);
       } catch (e) { }
@@ -7236,16 +7247,17 @@
       if (!nameInput || !classInput || !errEl) return;
 
       const studentName = nameInput.value.trim();
-      const studentClass = classInput.value.trim();
+      const studentClass = normalizeClassCode(classInput.value);
 
       if (!studentName || !studentClass) {
         errEl.classList.remove('hidden');
-        errEl.textContent = `Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu làm bài.`;
+        errEl.textContent = `Vui lòng nhập đầy đủ Họ và tên và Mã lớp trước khi bắt đầu làm bài.`;
         if (!studentName) nameInput.focus();
         else classInput.focus();
         return;
       }
 
+      classInput.value = studentClass;
       errEl.classList.add('hidden');
       launchNewTimedExam(studentName, studentClass);
     }
@@ -7556,8 +7568,13 @@
         });
 
         if (res.ok) {
+          let sheetName = payload.studentClass;
+          try {
+            const respData = await res.json();
+            if (respData && respData.sheet) sheetName = respData.sheet;
+          } catch (eJson) { }
           box.className = 'sheets-status-box is-ok';
-          msg.textContent = `✓ Đã ghi nhận kết quả của ${payload.studentName} (${payload.score10.toFixed(2)}/10) vào Google Sheets thành công!`;
+          msg.textContent = `✓ Đã ghi nhận kết quả của ${payload.studentName} (${payload.score10.toFixed(2)}/10) vào Google Sheets (sheet lớp ${sheetName}) thành công!`;
           retryBtn.classList.add('hidden');
           return;
         }
@@ -7572,7 +7589,7 @@
             body: JSON.stringify(payload)
           });
           box.className = 'sheets-status-box is-ok';
-          msg.textContent = `✓ Đã gửi kết quả của ${payload.studentName} (${payload.score10.toFixed(2)}/10) tới Google Sheets.`;
+          msg.textContent = `✓ Đã gửi kết quả của ${payload.studentName} (${payload.score10.toFixed(2)}/10) tới Google Sheets (sheet lớp ${payload.studentClass}).`;
           retryBtn.classList.add('hidden');
         } catch (err2) {
           box.className = 'sheets-status-box is-err';
